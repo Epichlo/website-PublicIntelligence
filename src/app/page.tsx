@@ -3,6 +3,7 @@ import { HeroWard } from "@/components/landing/hero-ward";
 import { DoctrineManifesto } from "@/components/landing/doctrine-manifesto";
 import { HonestyLedger } from "@/components/landing/honesty-ledger";
 import { InvocationsConsole } from "@/components/landing/invocations-console";
+import { NodeBinding } from "@/components/landing/node-binding";
 
 const COLOPHON_LINKS = [
   { label: "Architecture", href: "/architecture" },
@@ -27,7 +28,10 @@ export default function Home() {
       {/* 4. The Invocation Terminal: Zero Egress Endpoint */}
       <InvocationsConsole />
 
-      {/* 5. Colophon & Final Faraday Grounding */}
+      {/* 5. The Binding: one command to summon a node onto your own hardware */}
+      <NodeBinding />
+
+      {/* 6. Colophon & Final Faraday Grounding */}
       <section className="relative border-t hairline-copper bg-black py-24 text-[#F4F4F4]">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
