@@ -6,10 +6,10 @@ export default function VisionPage() {
     <PageShell watermark="Visio">
       <article className="max-w-5xl mx-auto space-y-16">
         <PageHeader
-          kicker="SECTIO VISIO // THE SOVEREIGN INTENT"
-          title="The Vision of Sovereignty"
-          description="Why synthetic intelligence must be bound to physical silicon you own, and why cloud tenancy is an architectural dead end."
-          latinSeal="SOBERANIA IN SILICIO"
+          kicker="VISION & INTENT // SOVEREIGN PRINCIPLES"
+          title="The Vision for Sovereign Compute"
+          description="Why machine intelligence must be bound to physical silicon you own, and why cloud tenancy is an architectural compromise."
+          badge="[VISION.2026]"
         />
 
         {/* MISSION & DEFINITION */}
@@ -40,8 +40,8 @@ export default function VisionPage() {
         {/* WHY IT EXISTS */}
         <section className="space-y-6 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8">
           <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#8B2500]">02 // THE ANTI-CLOUD RATIONALE</span>
-            <span>CUSTODY OF CONSCIOUSNESS</span>
+            <span className="text-[#8B2500]">02 // THE ANTI-TENANCY RATIONALE</span>
+            <span>CUSTODY OF INTELLIGENCE</span>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             <div className="md:col-span-1">

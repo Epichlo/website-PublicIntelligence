@@ -4,43 +4,43 @@ import { useState, useEffect } from "react";
 
 interface ConfessionItem {
   id: string;
+  category: string;
   claim: string;
   brutalTruth: string;
   deflectionRating: number;
   galvanicStatus: string;
   penanceAnnotation: string;
-  category: string;
 }
 
 const CONFESSIONS: ConfessionItem[] = [
   {
     id: "CONF-001",
     category: "P2P WAN PROTOCOL",
-    claim: "Zero-configuration NAT hole-punching works universally on all home networks.",
+    claim: "Zero-configuration NAT hole-punching works universally on all residential networks.",
     brutalTruth:
-      "FALSE. Symmetric carrier-grade NATs (CGNAT) drop unassisted UDP hole-punching packets in 68% of residential cases. Without fallback bootstrap relay routers, remote nodes cannot handshake. We refuse to pretend otherwise.",
+      "FALSE. Symmetric carrier-grade NATs (CGNAT) drop unassisted UDP hole-punching packets in ~68% of residential setups. Without fallback bootstrap relay routers, remote nodes cannot establish direct streams. We provide relay fallback rather than claiming magic.",
     deflectionRating: 94.2,
-    galvanicStatus: "POLYGRAPH DEFLECTION: SEVERE",
-    penanceAnnotation: "[ UNPROVEN IN WAN WILD &bull; FALLBACK RELAY MANDATORY ]",
+    galvanicStatus: "BOUNDARY STATUS: SEVERE DEFLECTION",
+    penanceAnnotation: "[ REQUIRES RELAY ROUTER FALLBACK &bull; VERIFIED ON TEST ]",
   },
   {
     id: "CONF-002",
     category: "COMPUTE TOPOLOGY",
-    claim: "Distributed model sharding across home internet is faster than an H100 GPU.",
+    claim: "Distributed model sharding across home internet is faster than a local datacenter GPU.",
     brutalTruth:
-      "PHYSICALLY IMPOSSIBLE. Splitting a 70B parameter LLM across residential connections adds 80ms–140ms RTT per layer boundary. Residential compute pooling provides VRAM capacity, NOT lower latency. The daemon throws HTTP 504 on timeout rather than fabricating speed.",
+      "PHYSICALLY IMPOSSIBLE. Sharding a 70B parameter LLM across residential connections incurs 50ms–150ms RTT per layer boundary. Residential pooling provides VRAM capacity, NOT lower latency. The daemon enforces strict timeout boundaries rather than fabricating speed.",
     deflectionRating: 99.4,
-    galvanicStatus: "POLYGRAPH DEFLECTION: CRITICAL",
-    penanceAnnotation: "[ LATENCY BOUND BY FIBER SPEED &bull; HTTP 504 ON BOTTLENECK ]",
+    galvanicStatus: "BOUNDARY STATUS: CRITICAL DEFLECTION",
+    penanceAnnotation: "[ WAN LATENCY BOUND BY FIBER RTT &bull; HTTP 504 ON BOTTLENECK ]",
   },
   {
     id: "CONF-003",
     category: "LEDGER & SETTLEMENT",
-    claim: "You can trade Public Intelligence credits for cryptocurrency or cash payouts.",
+    claim: "You can trade Public Intelligence compute credits for cryptocurrency or cash payouts.",
     brutalTruth:
       "REJECTED BY DESIGN. There is no cryptocurrency token, no ICO, no staking pool, and no fiat off-ramp. Credits are a pure SQLite counter used to balance compute exchange and prevent freeloading among trusted peers.",
     deflectionRating: 100.0,
-    galvanicStatus: "POLYGRAPH DEFLECTION: MAXIMUM",
+    galvanicStatus: "BOUNDARY STATUS: MAXIMUM DEFLECTION",
     penanceAnnotation: "[ ZERO CRYPTO FINANCIALIZATION BY ARCHITECTURAL DECREE ]",
   },
   {
@@ -48,20 +48,20 @@ const CONFESSIONS: ConfessionItem[] = [
     category: "CRYPTOGRAPHIC AUDIT",
     claim: "The AEAD AES-256-GCM Zenoh telemetry tunnel has certified government clearance.",
     brutalTruth:
-      "UNVERIFIED BY 3RD PARTY. No external red-team security firm has audited the Zenoh transport wrapper. We have verified zero type leaks and 100% test coverage internally, but you must audit the repository yourself before running classified weights.",
+      "UNVERIFIED BY 3RD PARTY. No external red-team security firm has audited the Zenoh transport wrapper. We have verified zero type leaks and 100% test coverage internally, but you must audit the repository yourself before running sensitive weights.",
     deflectionRating: 88.7,
-    galvanicStatus: "POLYGRAPH DEFLECTION: ELEVATED",
-    penanceAnnotation: "[ EXTERNAL AUDIT D7 REMAINS OPEN &bull; INSPECT SOURCE ]",
+    galvanicStatus: "BOUNDARY STATUS: ELEVATED DEFLECTION",
+    penanceAnnotation: "[ EXTERNAL AUDIT D7 OPEN &bull; INSPECT PUBLIC SOURCE ]",
   },
   {
     id: "CONF-005",
     category: "SAFETY & MODERATION",
-    claim: "The node includes automated safety filters and content moderation guardrails.",
+    claim: "The node includes automated corporate safety filters and content moderation guardrails.",
     brutalTruth:
-      "NO GUARDRAILS. The software executes whatever backend weights (Ollama, llama.cpp, vLLM) you load. The host machine owner assumes 100% sovereign responsibility for inference outputs and operational security.",
+      "NO CENTRAL GUARDRAILS. The software executes whatever backend weights (Ollama, llama.cpp, vLLM) you load. The host machine operator assumes 100% sovereign responsibility for inference outputs and operational security.",
     deflectionRating: 96.5,
-    galvanicStatus: "POLYGRAPH DEFLECTION: ABSOLUTE",
-    penanceAnnotation: "[ ZERO CORPORATE CENSORSHIP &bull; 100% HOST LIABILITY ]",
+    galvanicStatus: "BOUNDARY STATUS: ABSOLUTE DEFLECTION",
+    penanceAnnotation: "[ ZERO CENTRAL CENSORSHIP &bull; 100% OPERATOR CUSTODY ]",
   },
 ];
 
@@ -83,7 +83,7 @@ export function HonestyLedger() {
       {/* Background Seismic Polygraph Grid */}
       <div className="pointer-events-none absolute inset-0 grid-polygraph opacity-30" aria-hidden />
 
-      {/* Esoteric Watermark */}
+      {/* Subtle Gothic Watermark */}
       <div
         className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]"
         aria-hidden
@@ -92,7 +92,7 @@ export function HonestyLedger() {
           className="font-gothic text-[20vw] leading-none text-[#8B2500] select-none rotate-[-6deg]"
           style={{ fontFamily: "var(--font-gothic), serif" }}
         >
-          Confessio
+          Veritas
         </span>
       </div>
 
@@ -103,14 +103,14 @@ export function HonestyLedger() {
             <div>
               <div className="flex items-center gap-3 font-terminal text-[0.7rem] uppercase tracking-[0.35em] text-[#8B2500]">
                 <span className="inline-block h-2 w-2 bg-[#8B2500] rust-glow telemetry-blink" />
-                <span>SECTIO TERTIA // THE HONESTY LEDGER</span>
+                <span>SECTION 03 // ARCHITECTURAL HONESTY LEDGER</span>
               </div>
               <h2 className="mt-4 font-gothic text-4xl sm:text-6xl text-[#F4F4F4] font-normal leading-[1.05]">
-                What Is NOT True Yet.
+                Empirical Constraints &amp; Known Realities.
               </h2>
             </div>
             <div className="max-w-xs font-terminal text-xs text-[#808692] leading-relaxed">
-              [ Standard SaaS websites conceal limitations behind marketing euphemisms. We log our architectural failures in stark red ink. ]
+              [ We refuse to mask engineering constraints behind marketing euphemisms. Here is an unredacted audit of current technical limits. ]
             </div>
           </div>
         </div>
@@ -120,7 +120,7 @@ export function HonestyLedger() {
           <div className="flex flex-wrap items-center justify-between border-b hairline-rust pb-4 font-terminal text-[0.68rem] tracking-[0.25em] text-[#8B2500]">
             <div className="flex items-center gap-2">
               <span className="telemetry-blink inline-block h-2 w-2 bg-[#8B2500]" />
-              <span>GALVANIC SKIN RESISTANCE POLYGRAPH // MODEL 1894</span>
+              <span>EMPIRICAL CONSTRAINT POLYGRAPH // DEFLECTION OSCILLOSCOPE</span>
             </div>
             <div className="text-[#F4F4F4]">
               DEFLECTION: <span className="text-[#8B2500] font-bold">{(active.deflectionRating + needleJitter).toFixed(1)}%</span>

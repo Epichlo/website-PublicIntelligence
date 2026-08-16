@@ -31,7 +31,7 @@ export function SiteFooter() {
       </div>
       <div className="flex flex-col sm:flex-row items-center justify-between text-[0.65rem] border-t hairline-chalk pt-6 uppercase tracking-[0.2em] opacity-80 gap-3">
         <p>&copy; {new Date().getFullYear()} Public Intelligence &bull; Apache-2.0 &bull; Bound to physical silicon</p>
-        <p className="text-[#43B89D]">NULLA EMISSIO IN AETERNITATEM &bull; VER_1.0.0</p>
+        <p className="text-[#43B89D]">ZERO CLOUD EGRESS &bull; PHYSICAL CUSTODY &bull; v1.0.0</p>
       </div>
     </footer>
   );

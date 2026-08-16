@@ -272,10 +272,10 @@ export default function PlaygroundPage() {
       <div className="space-y-10 max-w-6xl mx-auto">
         {/* Header Title */}
         <PageHeader
-          kicker="SECTIO INVOCATIO // ORACLE CHAMBER"
-          title="The Requester Oracle"
-          description="Test real-time token generation via the OpenAI-compatible REST API Gateway (POST /v1/chat/completions). Zero bytes leave your physical network."
-          latinSeal="RESPONSA ORACULI"
+          kicker="API TESTING // INTERACTIVE PLAYGROUND"
+          title="Interactive Requester Playground"
+          description="Test real-time token generation via the OpenAI-compatible REST API Gateway (POST /v1/chat/completions). Zero context leaves your physical hardware perimeter."
+          badge="[PLAYGROUND.v1]"
         />
 
         {/* Error / Rate Limit Alert Banner */}
@@ -286,7 +286,7 @@ export default function PlaygroundPage() {
           {/* Left Column: Chat Area (2 cols) */}
           <div className="lg:col-span-2 space-y-4 border border-[#43B89D]/40 bg-[#07090C] p-5 sm:p-6">
             <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-              <span className="text-[#43B89D]">01 // ORACLE DIALOGUE STREAM</span>
+              <span className="text-[#43B89D]">01 // LIVE INFERENCE STREAM</span>
               <span>SSE STREAMING</span>
             </div>
 
@@ -308,7 +308,7 @@ export default function PlaygroundPage() {
             {/* Model Selector Card */}
             <div className="border border-[#8B2500]/50 bg-[#090707] p-5">
               <div className="border-b hairline-rust pb-2 font-terminal text-[0.65rem] uppercase tracking-[0.2em] text-[#8B2500] mb-3">
-                [ WEIGHT MATRIX SELECTOR ]
+                [ TARGET MODEL SELECTOR ]
               </div>
               <ModelSelector
                 value={selectedModel}

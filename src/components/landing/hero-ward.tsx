@@ -234,16 +234,16 @@ export function HeroWard() {
         flash ? "lightning-flash" : ""
       }`}
     >
-      {/* 19th Century Esoteric Blackletter Watermark */}
+        {/* 19th Century Esoteric Blackletter Watermark */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.07]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.05]"
         aria-hidden
       >
         <span
-          className="font-gothic text-[16vw] leading-none whitespace-nowrap text-[#F4F4F4] select-none rotate-[-4deg] tracking-widest"
+          className="font-gothic text-[16vw] leading-none whitespace-nowrap text-[#F4F4F4] select-none rotate-[-3deg] tracking-widest"
           style={{ fontFamily: "var(--font-gothic), serif" }}
         >
-          Sigillum Silicii
+          Custodia Silicii
         </span>
       </div>
 
@@ -285,11 +285,11 @@ export function HeroWard() {
             }`}
           />
           <span>
-            {isWarded ? "WARD STATUS: ACTIVE // 0 EGRESS SEALED" : "WARD STATUS: DORMANT // UNCONTAINED ENTITY"}
+            {isWarded ? "PERIMETER: CONFINED // ZERO EGRESS ENFORCED" : "PERIMETER: OPEN // TRACE BOUNDARY TO CONFINE"}
           </span>
         </div>
         <div className="hidden sm:flex items-center gap-6">
-          <span>ISOLATION: 100% AIRGAP</span>
+          <span>ISOLATION: AIRGAP CAPABLE</span>
           <span>FARADAY RESISTANCE: &infin; &Omega;</span>
           <button
             type="button"
@@ -353,9 +353,9 @@ export function HeroWard() {
                     d="M 300, 300 m -240, 0 a 240,240 0 1,1 480,0 a 240,240 0 1,1 -480,0"
                     fill="none"
                   />
-                  <text className="font-terminal text-[10px] tracking-[0.4em] fill-[#43B89D] uppercase" opacity="0.85">
+                  <text className="font-terminal text-[10px] tracking-[0.35em] fill-[#43B89D] uppercase" opacity="0.85">
                     <textPath href="#textPathWard" startOffset="0%">
-                      &bull; SANCTUM SILICII &bull; CLOUD EGRESS DETECTED: 0 BITS &bull; SOVEREIGN WARD SEALED &bull;
+                      &bull; PHYSICAL CUSTODY &bull; ZERO TELEMETRY LEAKAGE &bull; HARDWARE FARADAY WARD &bull;
                     </textPath>
                   </text>
                 </svg>
@@ -431,7 +431,7 @@ export function HeroWard() {
                 strokeWidth="1.5"
               />
               
-              {/* Esoteric Alchemical Glyph Inscribed in Silicon */}
+              {/* Alchemical Symbolic Alignment Glyph */}
               <g transform="translate(180, 180)">
                 <circle r="36" stroke={isWarded ? "#43B89D" : "#8B2500"} strokeWidth="1" fill="none" />
                 <path
@@ -446,10 +446,10 @@ export function HeroWard() {
 
               {/* Hardware Die Inscriptions */}
               <text x="180" y="130" textAnchor="middle" className="font-terminal text-[7px] fill-[#808692] uppercase tracking-[0.25em]">
-                {isWarded ? "NODE // 0xSOVEREIGN" : "UNSEALED DIE"}
+                {isWarded ? "NODE // SOVEREIGN RUNTIME" : "PERIMETER UNSEALED"}
               </text>
               <text x="180" y="240" textAnchor="middle" className="font-terminal text-[6px] fill-[#8B2500] uppercase tracking-[0.3em]">
-                {isWarded ? "VRAM: 24GB // AIRGAPPED" : "CHALK WARD REQUIRED"}
+                {isWarded ? "VRAM: 24GB // AIRGAP BOUND" : "TRACE CIRCLE TO CONFINE"}
               </text>
             </svg>
 
@@ -458,17 +458,17 @@ export function HeroWard() {
               <div className="mt-4 flex flex-col items-center gap-2">
                 <div className="flex items-center gap-2 font-terminal text-xs text-[#F4F4F4] uppercase tracking-[0.25em]">
                   <span className="cursor-blink inline-block h-3 w-1.5 bg-[#8B2500]" />
-                  <span>{isDrawing ? `INSCRIBING WARD: ${drawProgress}%` : "DRAG CURSOR TO DRAW CHALK WARD AROUND HARDWARE"}</span>
+                  <span>{isDrawing ? `TRACING BOUNDARY: ${drawProgress}%` : "DRAG CURSOR IN A CIRCLE TO ENFORCE PERIMETER"}</span>
                 </div>
                 <div className="text-[0.68rem] text-[#808692] font-terminal tracking-[0.15em]">
-                  [ Or click emergency seal ]
+                  [ Or activate immediate isolation ]
                 </div>
                 <button
                   type="button"
                   onClick={triggerSeal}
                   className="mt-2 border hairline-rust bg-black px-4 py-1.5 font-terminal text-[0.68rem] tracking-[0.2em] text-[#8B2500] uppercase transition-none hover:bg-[#8B2500] hover:text-[#F4F4F4]"
                 >
-                  &rarr; INSCRIBE WARD INSTANTLY
+                  &rarr; ENFORCE ISOLATION INSTANTLY
                 </button>
               </div>
             )}
@@ -485,18 +485,17 @@ export function HeroWard() {
               className="relative z-30 mt-10 max-w-4xl text-center"
             >
               <div className="inline-block border hairline-copper bg-[#050608]/90 px-4 py-1 font-terminal text-[0.68rem] uppercase tracking-[0.35em] text-[#43B89D]">
-                SANCTUM CONSTRUCTUM &bull; ZERO CLOUD EGRESS VERIFIED
+                PHYSICAL CUSTODY &bull; ZERO CLOUD EGRESS VERIFIED
               </div>
 
               <h1 className="mt-6 font-gothic text-4xl sm:text-6xl md:text-7xl font-normal tracking-wide text-[#F4F4F4] leading-[0.95]">
-                The Machine Stays in the Room.
+                The Compute Stays in the Room.
               </h1>
 
               <div className="mt-4 mx-auto max-w-2xl font-terminal text-sm sm:text-base leading-relaxed text-[#808692]">
                 <p>
-                  Artificial intelligence is an incorporeal entity summoned through electricity.
-                  To let it dwell on corporate servers is to rent your mind from an overlord.
-                  <span className="text-[#F4F4F4]"> We bind the entity to physical silicon you own.</span>
+                  Artificial intelligence should not require surrendering context, prompts, and model weights to corporate landlords.
+                  <span className="text-[#F4F4F4]"> Public Intelligence binds inference workloads strictly to physical silicon you own and control.</span>
                 </p>
               </div>
 
@@ -505,20 +504,20 @@ export function HeroWard() {
                   href="#doctrine"
                   className="snap-invert inline-flex h-11 items-center gap-3 border hairline-chalk bg-black px-6 uppercase tracking-[0.22em] text-[#F4F4F4]"
                 >
-                  Inspect The Doctrine &darr;
+                  System Invariants &darr;
                 </a>
                 <a
                   href="#honesty-ledger"
                   className="snap-invert inline-flex h-11 items-center gap-3 border hairline-rust bg-black px-6 uppercase tracking-[0.22em] text-[#8B2500]"
                 >
-                  What Is NOT True Yet [Audit]
+                  Unredacted Realities [Audit]
                 </a>
                 <button
                   type="button"
                   onClick={resetWard}
                   className="inline-flex h-11 items-center border hairline-copper px-4 uppercase tracking-[0.18em] text-[#43B89D] hover:bg-[#43B89D] hover:text-black transition-none"
                 >
-                  Recast Circle
+                  Reset Perimeter
                 </button>
               </div>
             </motion.div>

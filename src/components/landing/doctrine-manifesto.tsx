@@ -18,54 +18,54 @@ interface DoctrineArticle {
 const DOCTRINES: DoctrineArticle[] = [
   {
     number: "01",
-    latinSeal: "NON IN NUBIBUS SED IN SILICIO",
-    title: "THE ENTITY MUST DWELL IN SILICON YOU OWN",
+    latinSeal: "PHYSICA IN SILICIO",
+    title: "PHYSICAL CUSTODY OF MODEL WEIGHTS",
     rotation: "rotate-[-1.5deg]",
-    coordinates: "42.3601° N // 71.0942° W [AIRGAP]",
+    coordinates: "LOCAL NVMe // ZERO CLOUD DEPENDENCY",
     exegesis:
-      "Artificial intelligence is not a software service; it is an incorporeal entity summoned through pure current. Renting thought from a centralized cloud cluster in Northern Virginia is a voluntary surrender of autonomy. If you cannot physically sever the network cable with shears while the model is thinking, you do not own the intelligence.",
-    redactedPhrase: "AI WILL BE HOSTED FOR FREE BY BENEVOLENT PLATFORMS",
-    unredactedPhrase: "ALL CLOUD INFERENCE IS A RECORDED INTERROGATION",
-    stamps: ["WARD CERTIFIED", "0% TELEMETRY"],
+      "Artificial intelligence should not be a corporate tenancy. Relying on centralized hyperscalers creates total operational dependency and privacy loss. If you cannot physically isolate the compute node during active generation, you do not own the runtime.",
+    redactedPhrase: "AI IS BEST OPERATED AS A MANAGED MULTI-TENANT CLOUD API",
+    unredactedPhrase: "CENTRALIZED CLOUD INFERENCE LOGS AND INDEXES EVERY CONTEXT TOKEN",
+    stamps: ["LOCAL VRAM", "0% EGRESS"],
     wireColor: "copper",
   },
   {
     number: "02",
-    latinSeal: "NULLA EMISSIO IN AETERNITATEM",
-    title: "THE UNBROKEN FARADAY CAGE",
+    latinSeal: "NULLA EMISSIO",
+    title: "AIRGAPPED PERIMETER & VOLATILE CACHE",
     rotation: "rotate-[2.2deg]",
     coordinates: "PORT 8000 // 127.0.0.1 // LOCAL BUS",
     exegesis:
-      "A prompt is a direct cast of human consciousness. The moment it leaves your local perimeter to cross public fiber, it is intercepted, classified, and indexed into corporate training corpuses. In Public Intelligence, the weight matrix lives on your physical NVMe drive. The KV-cache is consumed in local VRAM and vaporized upon termination.",
-    redactedPhrase: "YOUR DATA IS ENCRYPTED AT REST IN OUR MULTI-TENANT CLOUD",
-    unredactedPhrase: "ENCRYPTION AT REST MEANS NOTHING WHEN THEY HOLD THE MEMORY BUS",
-    stamps: ["NO CLOUD EGRESS", "ZERO-LOG MEMORY"],
+      "Prompts contain sensitive intellectual context. In Public Intelligence, model weights reside on local NVMe storage. KV-caches are allocated in local VRAM and purged upon task completion, guaranteeing zero network telemetry leakage.",
+    redactedPhrase: "DATA IS ENCRYPTED AT REST IN MULTI-TENANT CLOUDS",
+    unredactedPhrase: "ENCRYPTION AT REST DOES NOT PROTECT ACTIVE MEMORY BUSSES",
+    stamps: ["NO CLOUD EGRESS", "EPHEMERAL KV-CACHE"],
     wireColor: "rust",
   },
   {
     number: "03",
-    latinSeal: "CONGREGATIO CONFIDENTIUM",
-    title: "THE COVEN OF TRUST OVER THE MERCENARY SWARM",
+    latinSeal: "CIRCULUS FIDUCIAE",
+    title: "AUTHENTICATED RINGS OF TRUST",
     rotation: "rotate-[-2deg]",
     coordinates: "INVITE-ONLY P2P // SHA-256 GOSSIP",
     exegesis:
-      "We reject the public GPU compute exchange where mercenary nodes bid pennies for anonymous workloads. Intelligence is toxic to expose to untrusted peers. Compute federation is restricted strictly to physical rings of trust — your lab colleagues, your home workstations, your trusted accomplices admitted by cryptographic signature.",
-    redactedPhrase: "DECENTRALIZED CRYPTO GPU MARKETPLACE FOR STRANGERS",
-    unredactedPhrase: "WE REJECT SPECULATIVE TOKENS AND ANONYMOUS SNOOPING NODES",
+      "We reject speculative anonymous token marketplaces. Compute federation is built for authenticated private meshes — workstations, home rigs, and verified research nodes joined via signed asymmetric credentials and Raft consensus.",
+    redactedPhrase: "SPECULATIVE CRYPTO TOKENS FOR ANONYMOUS GPU COMPUTE",
+    unredactedPhrase: "WE USE ZERO-SPECULATION P2P PROTOCOLS WITH RS256 AUTH",
     stamps: ["AUTHENTICATED PEERS", "RS256 JWT GATE"],
     wireColor: "copper",
   },
   {
     number: "04",
-    latinSeal: "VERITAS IN NUMERIS ET FERRUM",
-    title: "BRUTAL MECHANICAL HONESTY",
+    latinSeal: "VERITAS ET LIMITATIO",
+    title: "UNCOMPROMISING ARCHITECTURAL HONESTY",
     rotation: "rotate-[1.8deg]",
-    coordinates: "POLYGRAPH SAMPLER // FAIL-EXPLICIT",
+    coordinates: "GALVANIC SAMPLER // FAIL-EXPLICIT",
     exegesis:
-      "We refuse to mask architectural failures with fabricated optimism. When residential bandwidth chokes a split pipeline, the node returns an immediate HTTP 501 / 504 error rather than pretending instant magic. Every limitation is etched in blood-red ink upon the public ledger before release.",
-    redactedPhrase: "SEAMLESS ZERO-LATENCY GLOBAL RESIDENTIAL MODEL SPLITTING",
-    unredactedPhrase: "PHYSICS CANNOT BE BRIBED: RESIDENTIAL WAN ADDS 120ms RTT",
-    stamps: ["STRICT VERIFICATION", "ZERO MARKETING LIES"],
+      "We reject fabricated marketing claims. When residential network latency limits distributed split-inference, the system enforces realistic boundaries rather than masking latency. Every architectural constraint is documented openly.",
+    redactedPhrase: "SEAMLESS ZERO-LATENCY RESIDENTIAL MODEL SHARDING",
+    unredactedPhrase: "PHYSICS IS UNAVOIDABLE: RESIDENTIAL WAN ADDS 50-150ms RTT",
+    stamps: ["STRICT VERIFICATION", "ZERO MARKETING FABRICATION"],
     wireColor: "rust",
   },
 ];
@@ -98,14 +98,14 @@ export function DoctrineManifesto() {
             <div>
               <div className="flex items-center gap-3 font-terminal text-[0.7rem] uppercase tracking-[0.35em] text-[#43B89D]">
                 <span className="inline-block h-2 w-2 bg-[#43B89D] copper-glow" />
-                <span>SECTIO SECUNDA // THE DOCTRINE OF SOVEREIGNTY</span>
+                <span>SECTION 02 // SYSTEM INVARIANTS</span>
               </div>
               <h2 className="mt-4 font-gothic text-4xl sm:text-6xl text-[#F4F4F4] font-normal leading-[1.05]">
-                Scattered Parchment & Silicon Invariants.
+                Core Principles &amp; Silicon Invariants.
               </h2>
             </div>
             <div className="max-w-xs font-terminal text-xs text-[#808692] leading-relaxed">
-              [ WARNING: These doctrines are mathematically enforced by the daemon; any violation aborts runtime execution. ]
+              [ Architectural boundaries enforced at the daemon layer; non-conforming operations are rejected. ]
             </div>
           </div>
         </div>

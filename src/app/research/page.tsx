@@ -51,10 +51,10 @@ export default function ResearchPage() {
     <PageShell watermark="Scientia">
       <article className="max-w-5xl mx-auto space-y-16">
         <PageHeader
-          kicker="SECTIO SCIENTIA // THE SOVEREIGN GRIMOIRE"
-          title="Distributed Research Tracks"
+          kicker="RESEARCH & FOUNDATIONS // DISTRIBUTED SYSTEMS"
+          title="Research Tracks & Treatises"
           description="Theoretical foundations, mathematical constraints, and active research tracks mapping sovereign decentralized compute."
-          latinSeal="INVESTIGATIO VERA"
+          badge="[RESEARCH.2026]"
         />
 
         {/* RESEARCH CATEGORIES */}

@@ -10,14 +10,14 @@ const INVOCATION_CODE = `curl http://127.0.0.1:8000/v1/chat/completions \\
     "messages": [
       {
         "role": "user",
-        "content": "Where does this prompt go, and who holds the decryption key?"
+        "content": "Where is this prompt processed, and who holds the context?"
       }
     ],
     "temperature": 0.2
   }'`;
 
 const ORACLE_RESPONSE =
-  "To no one. This prompt entered physical copper in your local room, was computed inside your own GPU VRAM, and never emitted a single byte across the public internet. No third party intercepted it; no training flywheel ingested it. The machine stays in the room.";
+  "This prompt was processed directly on physical silicon in your local hardware pool. KV-caches remained in local VRAM with zero unauthenticated egress across the public internet. No third party captured or stored context.";
 
 export function InvocationsConsole() {
   const [output, setOutput] = useState("");
@@ -60,11 +60,11 @@ export function InvocationsConsole() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 items-center">
-          {/* Left Column: Ritual Invocation Treatise */}
+          {/* Left Column: Local Gateway Treatise */}
           <div>
             <div className="flex items-center gap-3 font-terminal text-[0.7rem] uppercase tracking-[0.35em] text-[#43B89D]">
               <span className="inline-block h-2 w-2 bg-[#43B89D] copper-glow" />
-              <span>SECTIO QUARTA // THE PHYSICAL INVOCATION</span>
+              <span>SECTION 04 // LOCAL INFERENCE GATEWAY</span>
             </div>
 
             <h2 className="mt-4 font-gothic text-4xl sm:text-6xl text-[#F4F4F4] font-normal leading-[1.05]">
@@ -74,8 +74,8 @@ export function InvocationsConsole() {
             </h2>
 
             <p className="mt-6 font-terminal text-sm leading-relaxed text-[#808692]">
-              Any agent, CLI, or IDE that speaks the OpenAI protocol connects instantly.
-              You change one line: point the base URL to your local daemon (`127.0.0.1:8000`).
+              Any agent, CLI, or IDE that speaks the OpenAI protocol connects immediately.
+              Simply point the base URL to your local daemon (`127.0.0.1:8000`).
               No proprietary SDK. No cloud proxy.
             </p>
 

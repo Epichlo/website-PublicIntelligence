@@ -77,10 +77,10 @@ export default function DashboardPage() {
     <PageShell watermark="Sanctum">
       <div className="space-y-12 max-w-5xl mx-auto">
         <PageHeader
-          kicker="SECTIO TELEMETRIA // LOCAL SILICON SANCTUM"
-          title="Host Contributor Sanctum"
+          kicker="CONTRIBUTOR DASHBOARD // LOCAL NODE HARNESS"
+          title="Host Contributor Dashboard"
           description="Monitor real-time host hardware telemetry, control background runtime execution, verify AEAD encryption status, and view Docker sandbox container logs."
-          latinSeal="SANCTUM SILICII"
+          badge="[HOST.CONTROL]"
         />
 
         {/* Host Control Toggle */}
@@ -99,9 +99,9 @@ export default function DashboardPage() {
         {/* Telemetry Gauges Section */}
         <section className="border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#8B2500]">02 // GALVANIC TELEMETRY COILS</span>
+            <span className="text-[#8B2500]">02 // HARDWARE TELEMETRY GAUGES</span>
             {loading ? (
-              <span className="text-[#8B2500] animate-pulse">POLLING SILICON...</span>
+              <span className="text-[#8B2500] animate-pulse">POLLING HARDWARE...</span>
             ) : (
               <span className="text-[#43B89D]">STREAMING ACTIVE</span>
             )}
@@ -112,8 +112,8 @@ export default function DashboardPage() {
         {/* Docker Sandbox Logs Section */}
         <section className="border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#43B89D]">03 // DOCKER SANDBOX CONTAINMENT LOGS</span>
-            <span>AIRGAPPED OUTPUT</span>
+            <span className="text-[#43B89D]">03 // DOCKER SANDBOX ISOLATION LOGS</span>
+            <span>CONTAINER OUTPUT</span>
           </div>
           <SandboxLogViewer />
         </section>

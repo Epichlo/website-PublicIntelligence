@@ -35,7 +35,7 @@ type StatusPayload = {
 type ProbeResult = { node_id: string; result: { model: string; response: string } };
 
 function State({ value }: { value: string | boolean | undefined }) {
-  const label = typeof value === "boolean" ? (value ? "GROUNDED" : "UNGROUNDED") : value ?? "UNKNOWN";
+  const label = typeof value === "boolean" ? (value ? "CONNECTED" : "DISCONNECTED") : value ?? "UNKNOWN";
   const positive = value === true || ["healthy", "ready", "online", "running"].includes(String(label).toLowerCase());
 
   return (
@@ -59,34 +59,20 @@ export default function StatusPage() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch("/api/status", { cache: "no-store" });
-      if (!response.ok) throw new Error(`Status request failed with ${response.status}`);
-      setStatus(await response.json());
+      const response = await fetch("/api/status");
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.detail ?? body.error ?? "Failed to query status endpoint");
+      setStatus(body);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Status request failed");
+      setError(caught instanceof Error ? caught.message : "Failed to load status");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch("/api/status", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`Status request failed with ${response.status}`);
-        return response.json() as Promise<StatusPayload>;
-      })
-      .then((payload) => {
-        if (!cancelled) setStatus(payload);
-      })
-      .catch((caught: unknown) => {
-        if (!cancelled) setError(caught instanceof Error ? caught.message : "Status request failed");
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    void refresh();
+  }, [refresh]);
 
   async function runProbe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -112,10 +98,10 @@ export default function StatusPage() {
     <PageShell watermark="Status">
       <article className="mx-auto max-w-4xl space-y-16">
         <PageHeader
-          kicker="SECTIO TELEMETRIA // PULSE CHECK"
-          title="System Telemetry Chamber"
+          kicker="TELEMETRY & HEALTH // NETWORK STATUS"
+          title="System Telemetry & Health"
           description="Live diagnostic verification of Scheduler heartbeat, Zenoh P2P mesh connectivity, and end-to-end local inference."
-          latinSeal="VITA ET PULSUS"
+          badge="[TELEMETRY.LIVE]"
         />
 
         <div className="flex items-center justify-between border-b hairline-chalk pb-4">
@@ -172,8 +158,8 @@ export default function StatusPage() {
         {/* Registered Nodes Mesh Section */}
         <section className="space-y-6 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8">
           <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#8B2500]">02 // TRUSTED COVEN NODES</span>
-            <span>AIRGAPPED QUORUM</span>
+            <span className="text-[#8B2500]">02 // REGISTERED COMPUTE NODES</span>
+            <span>CONSENSUS QUORUM</span>
           </div>
 
           {nodes.length === 0 ? (

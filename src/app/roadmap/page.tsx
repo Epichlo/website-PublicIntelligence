@@ -18,7 +18,7 @@ const inProgress = [
 ];
 
 const future = [
-  "Phase 5 — Public Alpha Coven Network with Cryptographic Quorum",
+  "Phase 5 — Public Alpha Network with Cryptographic Quorum",
   "Phase 6 — Multi-Platform Desktop & Daemon Systemd Packages",
   "Phase 7 — Independent External Cryptographic Audit Closure (D7)",
 ];
@@ -28,10 +28,10 @@ export default function RoadmapPage() {
     <PageShell watermark="Chronicon">
       <article className="max-w-5xl mx-auto space-y-16">
         <PageHeader
-          kicker="SECTIO CHRONICON // THE CONTAINMENT TIMELINE"
-          title="The Sovereign Chronicon"
+          kicker="DEVELOPMENT TIMELINE // MILESTONES"
+          title="Execution Roadmap & Chronology"
           description="A strictly enforced historical and forward-looking ledger of realized infrastructure phases and containment horizons."
-          latinSeal="AETERNITAS SILICII"
+          badge="[ROADMAP.2026]"
         />
 
         {/* TIMELINE */}
