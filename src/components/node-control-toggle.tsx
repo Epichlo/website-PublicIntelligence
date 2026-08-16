@@ -48,88 +48,70 @@ export function NodeControlToggle({
   };
 
   return (
-    <div className="rounded-xl border border-border/40 bg-card p-6 shadow-sm">
+    <div className="border border-[#43B89D]/40 bg-black p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-foreground">Host Node Execution Runtime</h2>
+            <h2 className="font-gothic text-xl sm:text-2xl text-[#F4F4F4] font-normal">
+              Host Execution Relay
+            </h2>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border ${
+              className={`inline-flex items-center gap-2 border px-2.5 py-0.5 font-terminal text-[0.65rem] uppercase tracking-wider font-bold ${
                 isRunning
-                  ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-400"
+                  ? "border-[#43B89D] bg-black text-[#43B89D]"
                   : status === "unreachable"
-                  ? "bg-amber-950/60 border-amber-500/30 text-amber-400"
-                  : "bg-zinc-900 border-zinc-700 text-zinc-400"
+                  ? "border-[#8B2500] bg-black text-[#8B2500]"
+                  : "border-zinc-800 bg-black text-[#808692]"
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 ${
                   isRunning
-                    ? "bg-emerald-400 animate-pulse"
+                    ? "bg-[#43B89D] copper-glow telemetry-blink"
                     : status === "unreachable"
-                    ? "bg-amber-400"
-                    : "bg-zinc-500"
+                    ? "bg-[#8B2500] rust-glow"
+                    : "bg-zinc-700"
                 }`}
               />
               {isRunning
-                ? "ACTIVE RUNTIME"
+                ? "ACTIVE RUNTIME // BOUND"
                 : status === "unreachable"
-                ? "UNREACHABLE"
-                : "STOPPED"}
+                ? "UNREACHABLE // SEVERED"
+                : "DORMANT // AIRGAPPED"}
             </span>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground font-mono">
-            Node ID: <span className="text-foreground">{nodeId}</span>
+          <p className="mt-2 text-xs text-[#808692] font-terminal tracking-wider">
+            LOCAL NODE ID: <span className="text-[#43B89D] font-bold">{nodeId}</span>
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 font-terminal text-xs">
           <button
             onClick={handleToggle}
             disabled={loading || status === "unreachable"}
-            className={`relative inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`snap-invert border-2 px-6 py-2.5 uppercase tracking-[0.2em] font-bold transition-none disabled:opacity-40 disabled:cursor-not-allowed ${
               isRunning
-                ? "bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20"
-                : "bg-[#D9F99D] text-zinc-950 hover:bg-[#bef264] font-semibold"
+                ? "border-[#8B2500] bg-black text-[#8B2500] hover:bg-[#8B2500] hover:text-[#F4F4F4]"
+                : "border-[#43B89D] bg-black text-[#43B89D] hover:bg-[#43B89D] hover:text-black"
             }`}
           >
             {loading ? (
-              <span className="flex items-center gap-2">
-                <svg
-                  className="h-4 w-4 animate-spin text-current"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  />
-                </svg>
-                Processing...
-              </span>
+              "PROCESSING RELAY..."
             ) : isRunning ? (
-              "Stop Host Node"
+              "&rarr; SEVER RUNTIME"
             ) : (
-              "Start Host Node"
+              "&rarr; CONSECRATE NODE"
             )}
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="mt-4 rounded-md border border-red-500/30 bg-red-950/40 p-3 text-xs text-red-300">
-          <strong>Control Error:</strong> {error}
+        <div className="mt-4 border border-[#8B2500] bg-[#0A0505] p-3 font-terminal text-xs text-[#8B2500]">
+          [ RELAY FAULT: {error} ]
         </div>
       )}
     </div>
   );
 }
+

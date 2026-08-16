@@ -15,14 +15,14 @@ interface LatencyMetricsCardProps {
 
 export function LatencyMetricsCard({ metrics, isStreaming }: LatencyMetricsCardProps) {
   return (
-    <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Inference Latency Telemetry
+    <div className="space-y-4 font-terminal">
+      <div className="flex items-center justify-between border-b hairline-copper pb-2">
+        <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#808692]">
+          Galvanic Latency Metrics
         </h3>
         {isStreaming && (
-          <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="flex items-center gap-1.5 text-[10px] text-[#43B89D] uppercase tracking-wider font-bold">
+            <span className="h-1.5 w-1.5 bg-[#43B89D] copper-glow telemetry-blink" />
             STREAMING
           </span>
         )}
@@ -30,45 +30,46 @@ export function LatencyMetricsCard({ metrics, isStreaming }: LatencyMetricsCardP
 
       <div className="grid grid-cols-3 gap-3">
         {/* Time to First Token (TTFT) */}
-        <div className="rounded-lg border border-border/30 bg-zinc-950/60 p-3 text-center">
-          <span className="block text-[10px] uppercase font-medium text-muted-foreground">
+        <div className="border border-[#43B89D]/40 bg-black p-3 text-center">
+          <span className="block text-[9px] uppercase tracking-wider text-[#808692]">
             TTFT
           </span>
-          <span className="mt-1 block font-mono text-lg font-bold text-emerald-400">
-            {metrics.ttftMs !== null ? `${metrics.ttftMs.toFixed(0)} ms` : "--"}
+          <span className="mt-1 block text-base font-bold text-[#43B89D]">
+            {metrics.ttftMs !== null ? `${metrics.ttftMs.toFixed(0)}ms` : "--"}
           </span>
-          <span className="text-[10px] text-zinc-500 font-mono">Time To 1st Token</span>
+          <span className="text-[9px] text-[#808692]">1st Token</span>
         </div>
 
         {/* Tokens / Sec Generation Speed */}
-        <div className="rounded-lg border border-border/30 bg-zinc-950/60 p-3 text-center">
-          <span className="block text-[10px] uppercase font-medium text-muted-foreground">
-            Speed
+        <div className="border hairline-chalk bg-black p-3 text-center">
+          <span className="block text-[9px] uppercase tracking-wider text-[#808692]">
+            Throughput
           </span>
-          <span className="mt-1 block font-mono text-lg font-bold text-foreground">
-            {metrics.tokensPerSec !== null ? `${metrics.tokensPerSec.toFixed(1)} t/s` : "--"}
+          <span className="mt-1 block text-base font-bold text-[#F4F4F4]">
+            {metrics.tokensPerSec !== null ? `${metrics.tokensPerSec.toFixed(1)}` : "--"}
           </span>
-          <span className="text-[10px] text-zinc-500 font-mono">Generation Rate</span>
+          <span className="text-[9px] text-[#808692]">tok / sec</span>
         </div>
 
         {/* Elapsed Time */}
-        <div className="rounded-lg border border-border/30 bg-zinc-950/60 p-3 text-center">
-          <span className="block text-[10px] uppercase font-medium text-muted-foreground">
+        <div className="border border-[#8B2500]/50 bg-black p-3 text-center">
+          <span className="block text-[9px] uppercase tracking-wider text-[#808692]">
             Elapsed
           </span>
-          <span className="mt-1 block font-mono text-lg font-bold text-foreground">
-            {metrics.elapsedTimeSec !== null ? `${metrics.elapsedTimeSec.toFixed(2)} s` : "--"}
+          <span className="mt-1 block text-base font-bold text-[#8B2500]">
+            {metrics.elapsedTimeSec !== null ? `${metrics.elapsedTimeSec.toFixed(2)}s` : "--"}
           </span>
-          <span className="text-[10px] text-zinc-500 font-mono">Total Duration</span>
+          <span className="text-[9px] text-[#808692]">Duration</span>
         </div>
       </div>
 
       {/* Token Counts breakdown */}
-      <div className="flex justify-between items-center text-xs font-mono pt-1 text-muted-foreground border-t border-border/20">
-        <span>Prompt: <strong className="text-foreground">{metrics.promptTokens}</strong> tok</span>
-        <span>Completion: <strong className="text-foreground">{metrics.completionTokens}</strong> tok</span>
-        <span>Total: <strong className="text-emerald-400">{metrics.promptTokens + metrics.completionTokens}</strong> tok</span>
+      <div className="flex justify-between items-center text-[10px] pt-1 text-[#808692] border-t hairline-chalk">
+        <span>PROMPT: <strong className="text-[#F4F4F4]">{metrics.promptTokens}</strong></span>
+        <span>OUTPUT: <strong className="text-[#F4F4F4]">{metrics.completionTokens}</strong></span>
+        <span>TOTAL: <strong className="text-[#43B89D]">{metrics.promptTokens + metrics.completionTokens}</strong></span>
       </div>
     </div>
   );
 }
+

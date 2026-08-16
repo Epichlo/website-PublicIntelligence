@@ -89,104 +89,114 @@ export function SandboxLogViewer() {
   };
 
   return (
-    <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm space-y-4">
+    <div className="border border-[#43B89D]/40 bg-black p-5 space-y-4 font-terminal">
       {/* Header Bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b hairline-copper pb-3">
         <div className="flex items-center gap-3">
-          <h3 className="text-base font-semibold text-foreground">Docker Sandbox Runtime Logs</h3>
+          <h3 className="font-gothic text-lg text-[#F4F4F4] font-normal">
+            Sandbox Isolation Log Feed
+          </h3>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-mono font-medium border ${
+            className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[10px] uppercase tracking-wider ${
               streamState === "streaming"
-                ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-400"
-                : streamState === "connecting"
-                ? "bg-amber-950/60 border-amber-500/30 text-amber-400"
-                : "bg-zinc-900 border-zinc-700 text-zinc-400"
+                ? "border-[#43B89D] text-[#43B89D]"
+                : "border-[#8B2500] text-[#8B2500]"
             }`}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                streamState === "streaming"
-                  ? "bg-emerald-400 animate-ping"
-                  : streamState === "connecting"
-                  ? "bg-amber-400 animate-pulse"
-                  : "bg-zinc-500"
+              className={`h-1.5 w-1.5 ${
+                streamState === "streaming" ? "bg-[#43B89D] telemetry-blink" : "bg-[#8B2500]"
               }`}
             />
-            {streamState === "streaming"
-              ? "LIVE STREAM"
-              : streamState === "connecting"
-              ? "CONNECTING"
-              : "IDLE / DISCONNECTED"}
+            {streamState === "streaming" ? "LIVE STREAM" : "DISCONNECTED"}
           </span>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Stream Filter */}
-          <select
-            value={filterStream}
-            onChange={(e) => setFilterStream(e.target.value as "all" | "stdout" | "stderr")}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-foreground font-mono focus:outline-none focus:border-zinc-700"
-          >
-            <option value="all">All Streams</option>
-            <option value="stdout">STDOUT</option>
-            <option value="stderr">STDERR</option>
-          </select>
+        {/* Controls */}
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          {/* Stream Filter Buttons */}
+          <div className="inline-flex border hairline-chalk">
+            <button
+              onClick={() => setFilterStream("all")}
+              className={`px-2.5 py-1 text-[10px] uppercase tracking-wider transition-none ${
+                filterStream === "all" ? "bg-[#43B89D] text-black font-bold" : "text-[#808692] hover:text-[#F4F4F4]"
+              }`}
+            >
+              ALL
+            </button>
+            <button
+              onClick={() => setFilterStream("stdout")}
+              className={`border-l hairline-chalk px-2.5 py-1 text-[10px] uppercase tracking-wider transition-none ${
+                filterStream === "stdout" ? "bg-[#43B89D] text-black font-bold" : "text-[#808692] hover:text-[#F4F4F4]"
+              }`}
+            >
+              STDOUT
+            </button>
+            <button
+              onClick={() => setFilterStream("stderr")}
+              className={`border-l hairline-chalk px-2.5 py-1 text-[10px] uppercase tracking-wider transition-none ${
+                filterStream === "stderr" ? "bg-[#8B2500] text-[#F4F4F4] font-bold" : "text-[#808692] hover:text-[#F4F4F4]"
+              }`}
+            >
+              STDERR
+            </button>
+          </div>
 
-          {/* Search Input */}
+          {/* Search Query Input */}
           <input
             type="text"
-            placeholder="Search logs..."
+            placeholder="FILTER LOGS..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-36 sm:w-48 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-foreground font-mono placeholder:text-zinc-600 focus:outline-none focus:border-zinc-700"
+            className="w-36 sm:w-44 border hairline-chalk bg-black px-2.5 py-1 text-xs text-[#F4F4F4] placeholder-[#808692] outline-none focus:border-[#43B89D]"
           />
 
           {/* Auto Scroll Toggle */}
           <button
             onClick={() => setAutoScroll(!autoScroll)}
-            className={`rounded-md border px-2.5 py-1 text-xs font-mono font-medium transition-colors ${
-              autoScroll
-                ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-400"
-                : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-foreground"
+            className={`border hairline-chalk px-2.5 py-1 text-[10px] uppercase tracking-wider transition-none ${
+              autoScroll ? "border-[#43B89D] text-[#43B89D]" : "text-[#808692]"
             }`}
           >
-            {autoScroll ? "Auto-scroll: ON" : "Auto-scroll: OFF"}
+            AUTO-SCROLL: {autoScroll ? "ON" : "OFF"}
           </button>
 
-          {/* Clear Button */}
+          {/* Clear Logs Button */}
           <button
             onClick={clearLogs}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs font-mono text-zinc-400 hover:text-foreground hover:bg-zinc-800 transition-colors"
+            className="border hairline-rust px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#8B2500] hover:bg-[#8B2500] hover:text-[#F4F4F4] transition-none"
           >
-            Clear
+            PURGE
           </button>
         </div>
       </div>
 
-      {/* Terminal View Container */}
+      {/* Terminal Display Container */}
       <div
         ref={logContainerRef}
-        className="h-80 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-zinc-300 shadow-inner"
+        className="h-80 w-full overflow-y-auto border border-zinc-900 bg-black p-4 font-terminal text-xs text-[#F4F4F4] space-y-1 select-text"
       >
         {filteredLogs.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-zinc-600 italic">
-            {logs.length === 0
-              ? "Waiting for sandbox container execution events..."
-              : "No log entries match the active search filter."}
+          <div className="flex h-full items-center justify-center text-[#808692] italic">
+            [ No sandbox activity captured. Start node execution to stream isolated container logs. ]
           </div>
         ) : (
           filteredLogs.map((log) => (
-            <div key={log.id} className="hover:bg-zinc-900/50 rounded px-1 py-0.5 flex gap-2">
-              <span className="text-zinc-500 select-none font-sans shrink-0">
-                {new Date(log.timestamp).toLocaleTimeString()}
+            <div
+              key={log.id}
+              className={`flex gap-3 leading-relaxed hover:bg-zinc-950 px-1 py-0.5 ${
+                log.stream === "stderr" ? "text-[#8B2500]" : "text-[#F4F4F4]"
+              }`}
+            >
+              <span className="text-[#808692] shrink-0 text-[10px]">
+                {log.timestamp.includes("T") ? log.timestamp.split("T")[1]?.slice(0, 8) : log.timestamp}
               </span>
               <span
-                className={`font-semibold shrink-0 select-none ${
-                  log.stream === "stderr" ? "text-red-400" : "text-emerald-400"
+                className={`uppercase font-bold text-[10px] shrink-0 ${
+                  log.stream === "stderr" ? "text-[#8B2500]" : "text-[#43B89D]"
                 }`}
               >
-                [{log.stream.toUpperCase()}]
+                [{log.stream}]
               </span>
               <span className="break-all whitespace-pre-wrap">{log.message}</span>
             </div>
@@ -194,12 +204,10 @@ export function SandboxLogViewer() {
         )}
       </div>
 
-      {/* Sandbox Isolation Constraints Specs Footer */}
-      <div className="flex flex-wrap items-center justify-between text-[11px] font-mono text-muted-foreground pt-1 border-t border-border/20">
-        <span>Docker Worktree Isolation: Active</span>
-        <span>Memory Limit: 512 MB</span>
-        <span>Timeout: 60s max execution</span>
-        <span>Privileges: Non-Root User</span>
+      {/* Footer Info */}
+      <div className="flex items-center justify-between text-[10px] text-[#808692] pt-1">
+        <span>LOG BUFFER: {logs.length} / 500 MAXIMUM</span>
+        <span>SANDBOX SECURITY: 512MB RAM &bull; 60s TIMEOUT &bull; NO NETWORK EGRESS</span>
       </div>
     </div>
   );

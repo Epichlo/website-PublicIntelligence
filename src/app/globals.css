@@ -87,46 +87,114 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: #000000;
+    color: #F4F4F4;
+    font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   html {
     @apply font-sans;
+    background-color: #000000;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Sovereign landing design system — "Monolithic Silicon & Sovereign Printing
-   Press". Scoped by usage, not applied to the body, so the dashboard/shadcn
-   surfaces are untouched. Colours are the brief's exact palette.
+   Occult Faraday Cage & Sovereign Printing Press Design Tokens
+   Palette: Vantablack (#000000), Chalk White (#F4F4F4), 
+   Oxidized Copper Green (#43B89D), Rust Red (#8B2500)
 --------------------------------------------------------------------------- */
 @theme {
-  --color-iron: #0a0b0e; /* Deep Cast Iron — deepest ground */
-  --color-slate: #181b22; /* Monolith Slate — raised panels */
-  --color-panel: #22262f; /* a step up, for inset cells */
-  --color-lead: #f3f2ee; /* Unredacted Lead White — primary text */
-  --color-concrete: #8e929b; /* Muted Concrete — secondary text */
-  --color-amber: #e87a2a; /* Hardware Amber — telemetry + honesty accent */
+  --color-vantablack: #000000;
+  --color-chalk: #F4F4F4;
+  --color-copper: #43B89D;
+  --color-copper-deep: #1B584B;
+  --color-copper-glow: #6BE8CD;
+  --color-rust: #8B2500;
+  --color-rust-bright: #B83200;
+  --color-amber: #e87a2a;
+  --color-iron: #050608;
+  --color-slate: #0F1115;
+  --color-panel: #171A20;
+  --color-lead: #F4F4F4;
+  --color-concrete: #808692;
 
+  --font-gothic: var(--font-gothic), "UnifrakturMaguntia", "Cloister Black", "Old English Text MT", cursive, serif;
   --font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-terminal: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }
 
 @layer utilities {
-  /* 1px architectural grid — hairline rule of a technical blueprint. */
-  .grid-blueprint {
+  /* Faraday Wire & Grounding Blueprint Grid */
+  .grid-faraday {
     background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--color-lead) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--color-lead) 6%, transparent) 1px, transparent 1px);
-    background-size: 72px 72px;
-  }
-  .hairline {
-    border-color: color-mix(in oklch, var(--color-lead) 14%, transparent);
-  }
-  .hairline-amber {
-    border-color: color-mix(in oklch, var(--color-amber) 40%, transparent);
+      linear-gradient(to right, rgba(67, 184, 157, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(67, 184, 157, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  /* Scroll-reveal: set data-reveal on a section, it fades/translates in. */
+  .grid-polygraph {
+    background-image:
+      linear-gradient(to right, rgba(139, 37, 0, 0.15) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 37, 0, 0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .hairline-copper {
+    border-color: rgba(67, 184, 157, 0.35);
+  }
+
+  .hairline-rust {
+    border-color: rgba(139, 37, 0, 0.6);
+  }
+
+  .hairline-chalk {
+    border-color: rgba(244, 244, 244, 0.18);
+  }
+
+  /* Harsh, abrasive non-smooth hover transformations */
+  .glitch-snap {
+    transition: none !important;
+  }
+  .glitch-snap:hover {
+    filter: invert(1) hue-rotate(180deg);
+    transform: translate(-1px, 1px);
+  }
+
+  .snap-invert {
+    transition: none !important;
+  }
+  .snap-invert:hover {
+    background-color: #F4F4F4 !important;
+    color: #000000 !important;
+    border-color: #8B2500 !important;
+  }
+
+  .copper-glow {
+    text-shadow: 0 0 12px rgba(67, 184, 157, 0.7), 0 0 24px rgba(67, 184, 157, 0.4);
+  }
+
+  .rust-glow {
+    text-shadow: 0 0 12px rgba(139, 37, 0, 0.8), 0 0 24px rgba(184, 50, 0, 0.5);
+  }
+
+  .chalk-text {
+    color: #F4F4F4;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.8), 0 0 8px rgba(244, 244, 244, 0.3);
+  }
+
+  /* Redaction Stamped Bar */
+  .redacted-tape {
+    background-color: #000000;
+    border: 1px solid #8B2500;
+    color: #8B2500;
+    text-decoration: line-through;
+  }
+  .redacted-tape:hover {
+    background-color: #8B2500;
+    color: #F4F4F4;
+    text-decoration: none;
+  }
+
+  /* Scroll-reveal */
   [data-reveal] {
     opacity: 0;
     transform: translateY(14px);
@@ -138,40 +206,53 @@
     opacity: 1;
     transform: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
 
   .telemetry-blink {
-    animation: telemetry-blink 1.4s steps(1) infinite;
+    animation: telemetry-blink 1.2s steps(1) infinite;
   }
   .cursor-blink {
-    animation: cursor-blink 1s steps(1) infinite;
+    animation: cursor-blink 0.8s steps(1) infinite;
   }
+  .lightning-flash {
+    animation: lightning-flash 0.4s ease-out forwards;
+  }
+  .flicker-slow {
+    animation: flicker-slow 4s infinite;
+  }
+}
+
+@keyframes lightning-flash {
+  0% {
+    filter: invert(1) brightness(2.5);
+  }
+  20% {
+    filter: invert(0) brightness(1);
+  }
+  40% {
+    filter: invert(1) brightness(2);
+  }
+  100% {
+    filter: invert(0) brightness(1);
+  }
+}
+
+@keyframes flicker-slow {
+  0%, 100% { opacity: 0.95; }
+  3% { opacity: 0.4; }
+  6% { opacity: 0.9; }
+  7% { opacity: 0.2; }
+  8% { opacity: 0.95; }
+  45% { opacity: 0.9; }
+  46% { opacity: 0.7; }
+  47% { opacity: 0.95; }
 }
 
 @keyframes telemetry-blink {
-  0%,
-  60% {
-    opacity: 1;
-  }
-  61%,
-  100% {
-    opacity: 0.25;
-  }
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.2; }
 }
 
 @keyframes cursor-blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
-    opacity: 0;
-  }
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }

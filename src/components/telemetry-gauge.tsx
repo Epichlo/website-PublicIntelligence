@@ -26,9 +26,9 @@ function formatBytesToGB(bytes: number): string {
 }
 
 function getProgressColor(percentage: number): string {
-  if (percentage >= 90) return "bg-red-500";
-  if (percentage >= 70) return "bg-amber-400";
-  return "bg-emerald-400";
+  if (percentage >= 90) return "bg-[#8B2500]";
+  if (percentage >= 70) return "bg-[#E87A2A]";
+  return "bg-[#43B89D]";
 }
 
 export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
@@ -55,177 +55,176 @@ export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
     : now;
   const deltaSec = Math.max(0, (now - lastTs) / 1000);
 
-  let heartbeatStatus = "Healthy";
-  let heartbeatColor = "text-emerald-400 border-emerald-500/30 bg-emerald-950/40";
+  let heartbeatStatus = "GROUNDED (<5s)";
+  let heartbeatColor = "text-[#43B89D] border-[#43B89D] bg-black";
   if (deltaSec > 15) {
-    heartbeatStatus = "Stale Evicted (>15s)";
-    heartbeatColor = "text-red-400 border-red-500/30 bg-red-950/40";
+    heartbeatStatus = "STALE EVICTED (>15s)";
+    heartbeatColor = "text-[#8B2500] border-[#8B2500] bg-black";
   } else if (deltaSec > 5) {
-    heartbeatStatus = "Lagging (<15s)";
-    heartbeatColor = "text-amber-400 border-amber-500/30 bg-amber-950/40";
+    heartbeatStatus = "LAGGING (<15s)";
+    heartbeatColor = "text-[#E87A2A] border-[#E87A2A] bg-black";
   }
 
   const aeadVerified = deltaSec <= 30;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-terminal">
       {/* Primary Hardware Gauges */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {/* CPU Utilization */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
+        <div className="border border-[#43B89D]/40 bg-black p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              CPU Utilization
+            <span className="text-xs uppercase tracking-wider text-[#808692]">
+              CPU Current
             </span>
-            <span className="font-mono text-sm font-bold text-foreground">
+            <span className="text-sm font-bold text-[#F4F4F4]">
               {cpuPct.toFixed(1)}%
             </span>
           </div>
-          <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-zinc-900 border border-zinc-800">
+          <div className="mt-3 h-2 w-full bg-zinc-950 border hairline-chalk">
             <div
-              className={`h-full transition-all duration-500 ${getProgressColor(cpuPct)}`}
+              className={`h-full transition-all duration-300 ${getProgressColor(cpuPct)}`}
               style={{ width: `${cpuPct}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[11px] text-muted-foreground font-mono">
+          <div className="mt-2 flex justify-between text-[10px] text-[#808692]">
             <span>0%</span>
-            <span>Host Load</span>
+            <span>HOST LOAD</span>
             <span>100%</span>
           </div>
         </div>
 
         {/* RAM Usage */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
+        <div className="border border-[#43B89D]/40 bg-black p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              RAM Memory
+            <span className="text-xs uppercase tracking-wider text-[#808692]">
+              Host RAM Bus
             </span>
-            <span className="font-mono text-sm font-bold text-foreground">
+            <span className="text-sm font-bold text-[#F4F4F4]">
               {formatBytesToGB(ramUsed)} / {formatBytesToGB(ramTotal)}
             </span>
           </div>
-          <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-zinc-900 border border-zinc-800">
+          <div className="mt-3 h-2 w-full bg-zinc-950 border hairline-chalk">
             <div
-              className={`h-full transition-all duration-500 ${getProgressColor(ramPct)}`}
+              className={`h-full transition-all duration-300 ${getProgressColor(ramPct)}`}
               style={{ width: `${ramPct}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[11px] text-muted-foreground font-mono">
-            <span>{ramPct.toFixed(1)}% Used</span>
-            <span>System Memory</span>
+          <div className="mt-2 flex justify-between text-[10px] text-[#808692]">
+            <span>0 GB</span>
+            <span>{ramPct.toFixed(1)}% OCCUPIED</span>
+            <span>{formatBytesToGB(ramTotal)}</span>
           </div>
         </div>
 
-        {/* VRAM Usage */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
+        {/* VRAM Allocation */}
+        <div className="border border-[#8B2500]/50 bg-black p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              GPU VRAM Memory
+            <span className="text-xs uppercase tracking-wider text-[#808692]">
+              GPU VRAM Ward
             </span>
-            <span className="font-mono text-sm font-bold text-foreground">
-              {vramTotal > 1 ? formatBytesToGB(vramUsed) : "N/A"} /{" "}
-              {vramTotal > 1 ? formatBytesToGB(vramTotal) : "N/A"}
+            <span className="text-sm font-bold text-[#43B89D]">
+              {formatBytesToGB(vramUsed)} / {formatBytesToGB(vramTotal)}
             </span>
           </div>
-          <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-zinc-900 border border-zinc-800">
+          <div className="mt-3 h-2 w-full bg-zinc-950 border hairline-chalk">
             <div
-              className={`h-full transition-all duration-500 ${getProgressColor(
-                vramTotal > 1 ? vramPct : 0
-              )}`}
-              style={{ width: `${vramTotal > 1 ? vramPct : 0}%` }}
+              className={`h-full transition-all duration-300 ${getProgressColor(vramPct)}`}
+              style={{ width: `${vramPct}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[11px] text-muted-foreground font-mono">
-            <span>{vramTotal > 1 ? `${vramPct.toFixed(1)}% Used` : "Shared CPU RAM"}</span>
-            <span>Accelerator Pool</span>
+          <div className="mt-2 flex justify-between text-[10px] text-[#808692]">
+            <span>0 GB</span>
+            <span>{vramPct.toFixed(1)}% ALLOCATED</span>
+            <span>{formatBytesToGB(vramTotal)}</span>
           </div>
         </div>
       </div>
 
-      {/* Security, Health & Networking Cards */}
+      {/* Network & Security Telemetry Matrix */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {/* AEAD Encrypted Telemetry Card */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <div className="border border-[#43B89D]/40 bg-black p-5">
+          <div className="flex items-center justify-between border-b hairline-copper pb-2">
+            <span className="text-[10px] uppercase tracking-wider text-[#808692]">
               AEAD Telemetry Guard
             </span>
-            <span className="inline-flex items-center rounded-full bg-emerald-950/60 px-2 py-0.5 text-[11px] font-medium text-emerald-400 border border-emerald-500/30">
+            <span className="border border-[#43B89D] px-2 py-0.5 text-[10px] text-[#43B89D] uppercase">
               AES-256-GCM
             </span>
           </div>
           <div className="mt-3 space-y-2 text-xs">
-            <div className="flex justify-between font-mono">
-              <span className="text-muted-foreground">HMAC Signature:</span>
-              <span className="text-emerald-400 font-semibold">SHA-256 VERIFIED</span>
+            <div className="flex justify-between">
+              <span className="text-[#808692]">HMAC Signature:</span>
+              <span className="text-[#43B89D] font-bold">SHA-256 VERIFIED</span>
             </div>
-            <div className="flex justify-between font-mono">
-              <span className="text-muted-foreground">Staleness Boundary:</span>
-              <span className={aeadVerified ? "text-foreground" : "text-red-400"}>
+            <div className="flex justify-between">
+              <span className="text-[#808692]">Staleness Boundary:</span>
+              <span className={aeadVerified ? "text-[#F4F4F4]" : "text-[#8B2500]"}>
                 {aeadVerified ? "Valid (<= 30.0s)" : "Stale Replay Drop"}
               </span>
             </div>
-            <div className="flex justify-between font-mono">
-              <span className="text-muted-foreground">Payload Counter:</span>
-              <span className="text-foreground">{telemetry.telemetry_count || 1} frames</span>
+            <div className="flex justify-between">
+              <span className="text-[#808692]">Payload Frames:</span>
+              <span className="text-[#F4F4F4]">{telemetry.telemetry_count || 1} frames</span>
             </div>
           </div>
         </div>
 
-        {/* Heartbeat Health Indicator */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        {/* Heartbeat Latency Pulse */}
+        <div className="border border-[#8B2500]/50 bg-black p-5">
+          <div className="flex items-center justify-between border-b hairline-rust pb-2">
+            <span className="text-[10px] uppercase tracking-wider text-[#808692]">
               Heartbeat Vitality
             </span>
-            <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${heartbeatColor}`}>
+            <span className={`border px-2 py-0.5 text-[10px] uppercase tracking-wider ${heartbeatColor}`}>
               {heartbeatStatus}
             </span>
           </div>
-          <div className="mt-3 space-y-2 text-xs font-mono">
+          <div className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Pulse Delta Δt:</span>
-              <span className="text-foreground">{deltaSec.toFixed(1)} seconds</span>
+              <span className="text-[#808692]">Pulse Delta &Delta;t:</span>
+              <span className="text-[#F4F4F4]">{deltaSec.toFixed(1)}s elapsed</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Eviction Threshold:</span>
-              <span className="text-muted-foreground">15.0s Max Idle</span>
+              <span className="text-[#808692]">Eviction Threshold:</span>
+              <span className="text-[#808692]">15.0s Max Idle</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Dynamic Herd:</span>
-              <span className="text-emerald-400">Dampener Active</span>
+              <span className="text-[#808692]">Dynamic Herd:</span>
+              <span className="text-[#43B89D]">Dampener Active</span>
             </div>
           </div>
         </div>
 
         {/* Global P2P WAN Connection State */}
-        <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Global P2P WAN Mesh
+        <div className="border hairline-chalk bg-black p-5">
+          <div className="flex items-center justify-between border-b hairline-chalk pb-2">
+            <span className="text-[10px] uppercase tracking-wider text-[#808692]">
+              Global P2P Mesh
             </span>
             <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
+              className={`border px-2 py-0.5 text-[10px] uppercase tracking-wider ${
                 telemetry.wan_connected
-                  ? "bg-emerald-950/60 text-emerald-400 border-emerald-500/30"
-                  : "bg-zinc-900 text-zinc-400 border-zinc-700"
+                  ? "border-[#43B89D] text-[#43B89D]"
+                  : "border-zinc-800 text-[#808692]"
               }`}
             >
-              {telemetry.wan_connected ? "Connected (P2P Mesh)" : "Disconnected / Direct"}
+              {telemetry.wan_connected ? "CONNECTED" : "AIRGAPPED"}
             </span>
           </div>
-          <div className="mt-3 space-y-2 text-xs font-mono">
+          <div className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Transport Protocol:</span>
-              <span className="text-foreground">Zenoh / SharedMem IPC</span>
+              <span className="text-[#808692]">Transport:</span>
+              <span className="text-[#F4F4F4]">Zenoh / SharedMem</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Gossip Scouting:</span>
-              <span className="text-emerald-400">ENABLED</span>
+              <span className="text-[#808692]">Gossip Scouting:</span>
+              <span className="text-[#43B89D]">ENABLED</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Flow Control:</span>
-              <span className="text-foreground">Sliding Window WAN</span>
+              <span className="text-[#808692]">Flow Control:</span>
+              <span className="text-[#F4F4F4]">Sliding Window</span>
             </div>
           </div>
         </div>

@@ -1,38 +1,52 @@
 import Link from "next/link";
-import { Hero } from "@/components/landing/hero";
-import { Tenets } from "@/components/landing/tenets";
-import { UnredactedTruth } from "@/components/landing/unredacted-truth";
-import { EndpointConsole } from "@/components/landing/endpoint-console";
+import { HeroWard } from "@/components/landing/hero-ward";
+import { DoctrineManifesto } from "@/components/landing/doctrine-manifesto";
+import { HonestyLedger } from "@/components/landing/honesty-ledger";
+import { InvocationsConsole } from "@/components/landing/invocations-console";
 
 const COLOPHON_LINKS = [
   { label: "Architecture", href: "/architecture" },
-  { label: "System status", href: "/status" },
-  { label: "Source", href: "https://github.com/Epichlo/Public-Intelligence" },
+  { label: "System Status", href: "/status" },
+  { label: "Playground", href: "/playground" },
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "GitHub Repository", href: "https://github.com/Epichlo/Public-Intelligence" },
 ];
 
 export default function Home() {
   return (
-    <main className="bg-iron font-sans">
-      <Hero />
-      <Tenets />
-      <UnredactedTruth />
-      <EndpointConsole />
+    <main className="bg-black text-[#F4F4F4] min-h-screen selection:bg-[#8B2500] selection:text-[#F4F4F4]">
+      {/* 1. The Hero Section: The Ward & Summoning Circle */}
+      <HeroWard />
 
-      {/* Colophon */}
-      <section className="border-t hairline bg-iron text-lead">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1.2fr_0.8fr]">
+      {/* 2. The Manifesto: The Doctrine of Sovereignty */}
+      <DoctrineManifesto />
+
+      {/* 3. The Honesty Ledger: What Is NOT True Yet */}
+      <HonestyLedger />
+
+      {/* 4. The Invocation Terminal: Zero Egress Endpoint */}
+      <InvocationsConsole />
+
+      {/* 5. Colophon & Final Faraday Grounding */}
+      <section className="relative border-t hairline-copper bg-black py-24 text-[#F4F4F4]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
-            <p className="font-editorial text-3xl font-medium italic leading-snug sm:text-4xl">
-              Not a marketplace. Not a network to join. You run both halves.
+            <div className="font-terminal text-[0.68rem] uppercase tracking-[0.3em] text-[#43B89D]">
+              FINIS // THE FINAL GROUNDING
+            </div>
+            <p className="mt-4 font-gothic text-3xl sm:text-5xl font-normal leading-tight text-[#F4F4F4]">
+              Not a cloud. Not a marketplace.
+              <br />
+              <span className="text-[#8B2500]">You run both halves of the copper.</span>
             </p>
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-concrete">
-              An independent human review — the one check a project cannot run on itself
-              — is still open. A first pass of external research is on the record in the
-              repository, and it is not pretended to be the last word.
+            <p className="mt-6 max-w-xl font-terminal text-xs sm:text-sm leading-relaxed text-[#808692]">
+              Public Intelligence is an open-source, sovereign containment harness for local synthetic intelligence.
+              Released under Apache-2.0. If every server farm collapses tomorrow, your node keeps thinking in the room.
             </p>
           </div>
-          <div className="flex flex-col justify-between gap-8">
-            <ul className="flex flex-col gap-px">
+
+          <div className="flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-l hairline-chalk pt-8 lg:pt-0 lg:pl-10">
+            <ul className="flex flex-col gap-2 font-terminal text-xs">
               {COLOPHON_LINKS.map((link) => {
                 const external = link.href.startsWith("http");
                 return (
@@ -41,23 +55,25 @@ export default function Home() {
                       href={link.href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noreferrer" : undefined}
-                      className="group flex items-center justify-between border-b hairline py-3 font-terminal text-xs uppercase tracking-[0.18em] text-concrete transition-colors hover:text-lead"
+                      className="snap-invert group flex items-center justify-between border-b hairline-chalk py-3 uppercase tracking-[0.2em] text-[#808692] hover:text-[#F4F4F4]"
                     >
-                      {link.label}
-                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                        &rarr;
+                      <span>{link.label}</span>
+                      <span aria-hidden className="transition-none text-[#43B89D]">
+                        [&rarr;]
                       </span>
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <p className="font-terminal text-[0.62rem] uppercase tracking-[0.2em] text-concrete">
-              Public Intelligence &middot; v1.0.0 &middot; Apache-2.0
-            </p>
+
+            <div className="font-terminal text-[0.62rem] uppercase tracking-[0.25em] text-[#808692]">
+              PUBLIC INTELLIGENCE &bull; v1.0.0 &bull; OCCULT FARADAY HARNESS &bull; APACHE-2.0
+            </div>
           </div>
         </div>
       </section>
     </main>
   );
 }
+

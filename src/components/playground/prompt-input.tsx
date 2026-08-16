@@ -27,7 +27,7 @@ export function PromptInput({ onSubmit, onStop, isGenerating, disabled }: Prompt
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-xl border border-border/40 bg-card p-3 shadow-sm space-y-3">
+    <form onSubmit={handleSubmit} className="border border-[#43B89D]/40 bg-black p-4 space-y-3 font-terminal">
       <div className="relative">
         <textarea
           rows={3}
@@ -35,38 +35,36 @@ export function PromptInput({ onSubmit, onStop, isGenerating, disabled }: Prompt
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled || isGenerating}
-          placeholder="Enter prompt (Press Enter to submit, Shift+Enter for newline)..."
-          className="w-full rounded-lg border border-border/60 bg-zinc-950 p-3 text-sm text-foreground placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-50 font-sans resize-none"
+          placeholder="Inscribe prompt text... [ Enter to submit, Shift+Enter for newline ]"
+          className="w-full border hairline-chalk bg-black p-3 text-xs text-[#F4F4F4] placeholder-[#808692] focus:border-[#43B89D] outline-none disabled:opacity-50 font-terminal resize-none"
         />
       </div>
 
-      <div className="flex items-center justify-between">
-        <span className="text-[11px] text-muted-foreground font-mono">
-          Model Inference Gateway • SSE Streaming Enabled
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[10px] text-[#808692]">
+          LOCAL PERIMETER INVOCATION &bull; SSE STREAM
         </span>
 
         {isGenerating ? (
           <button
             type="button"
             onClick={onStop}
-            className="inline-flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-950/40 px-4 py-2 text-xs font-semibold text-red-400 hover:bg-red-950/70 transition-colors"
+            className="snap-invert inline-flex items-center gap-2 border border-[#8B2500] bg-black px-4 py-2 text-xs uppercase tracking-wider font-bold text-[#8B2500] hover:bg-[#8B2500] hover:text-[#F4F4F4] transition-none"
           >
-            <span className="h-2 w-2 rounded-sm bg-red-400" />
-            Stop Generation
+            <span className="h-2 w-2 bg-[#8B2500]" />
+            ABORT STREAM
           </button>
         ) : (
           <button
             type="submit"
             disabled={!prompt.trim() || disabled}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D9F99D] px-5 py-2 text-xs font-bold text-zinc-950 hover:bg-[#bef264] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="snap-invert inline-flex items-center gap-2 border-2 border-[#43B89D] bg-black px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold text-[#43B89D] hover:bg-[#43B89D] hover:text-black transition-none disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <span>Submit Prompt</span>
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <span>&rarr; TRANSMIT PROMPT</span>
           </button>
         )}
       </div>
     </form>
   );
 }
+

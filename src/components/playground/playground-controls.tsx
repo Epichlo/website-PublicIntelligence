@@ -28,31 +28,34 @@ export function PlaygroundControls({
   disabled,
 }: PlaygroundControlsProps) {
   return (
-    <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm space-y-5">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Inference Parameters & Auth
-      </h3>
+    <div className="border border-[#43B89D]/40 bg-black p-5 space-y-5 font-terminal">
+      <div className="flex items-center justify-between border-b hairline-copper pb-2">
+        <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#808692]">
+          Parameters &amp; Cryptographic Auth
+        </h3>
+        <span className="text-[9px] text-[#43B89D] uppercase">INFERENCE SPEC</span>
+      </div>
 
       {/* System Prompt */}
       <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-foreground">
-          System Instructions
+        <label className="block text-[10px] uppercase tracking-wider text-[#808692]">
+          System Directive
         </label>
         <textarea
           rows={3}
           value={systemPrompt}
           onChange={(e) => setSystemPrompt(e.target.value)}
           disabled={disabled}
-          placeholder="You are a helpful, respectful, and honest assistant..."
-          className="w-full rounded-lg border border-border/60 bg-zinc-950 px-3 py-2 text-xs text-foreground placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-50 font-mono resize-none"
+          placeholder="You are an airgapped sovereign intelligence bound to local silicon..."
+          className="w-full border hairline-chalk bg-black px-3 py-2 text-xs text-[#F4F4F4] placeholder-[#808692] focus:border-[#43B89D] outline-none disabled:opacity-50 font-terminal resize-none"
         />
       </div>
 
       {/* Temperature Slider */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <label className="font-medium text-foreground">Temperature</label>
-          <span className="font-mono text-emerald-400 font-bold">{temperature.toFixed(2)}</span>
+          <label className="text-[10px] uppercase tracking-wider text-[#808692]">Thermal Entropy (Temp)</label>
+          <span className="text-[#43B89D] font-bold">{temperature.toFixed(2)}</span>
         </div>
         <input
           type="range"
@@ -62,20 +65,20 @@ export function PlaygroundControls({
           value={temperature}
           onChange={(e) => setTemperature(parseFloat(e.target.value))}
           disabled={disabled}
-          className="w-full accent-emerald-400 bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
+          className="w-full accent-[#43B89D] bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
         />
-        <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-          <span>0.0 (Precise)</span>
-          <span>1.0 (Balanced)</span>
-          <span>2.0 (Creative)</span>
+        <div className="flex justify-between text-[9px] text-[#808692]">
+          <span>0.0 (DETERMINISTIC)</span>
+          <span>1.0 (BALANCED)</span>
+          <span>2.0 (SURREAL)</span>
         </div>
       </div>
 
       {/* Top_P Slider */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <label className="font-medium text-foreground">Top-P Sampling</label>
-          <span className="font-mono text-emerald-400 font-bold">{topP.toFixed(2)}</span>
+          <label className="text-[10px] uppercase tracking-wider text-[#808692]">Nucleus Boundary (Top-P)</label>
+          <span className="text-[#43B89D] font-bold">{topP.toFixed(2)}</span>
         </div>
         <input
           type="range"
@@ -85,15 +88,15 @@ export function PlaygroundControls({
           value={topP}
           onChange={(e) => setTopP(parseFloat(e.target.value))}
           disabled={disabled}
-          className="w-full accent-emerald-400 bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
+          className="w-full accent-[#43B89D] bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
 
       {/* Max Tokens Slider */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <label className="font-medium text-foreground">Max Tokens</label>
-          <span className="font-mono text-emerald-400 font-bold">{maxTokens}</span>
+          <label className="text-[10px] uppercase tracking-wider text-[#808692]">Token Confinement Cap</label>
+          <span className="text-[#43B89D] font-bold">{maxTokens}</span>
         </div>
         <input
           type="range"
@@ -103,14 +106,14 @@ export function PlaygroundControls({
           value={maxTokens}
           onChange={(e) => setMaxTokens(parseInt(e.target.value, 10))}
           disabled={disabled}
-          className="w-full accent-emerald-400 bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
+          className="w-full accent-[#43B89D] bg-zinc-900 cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
 
       {/* JWT Authorization Token Field */}
-      <div className="space-y-1.5 pt-2 border-t border-border/20">
-        <label className="block text-xs font-medium text-foreground">
-          RS256 JWT Auth Token
+      <div className="space-y-1.5 pt-3 border-t hairline-chalk">
+        <label className="block text-[10px] uppercase tracking-wider text-[#808692]">
+          RS256 Bearer JWT Key
         </label>
         <input
           type="password"
@@ -118,12 +121,13 @@ export function PlaygroundControls({
           onChange={(e) => setJwtToken(e.target.value)}
           disabled={disabled}
           placeholder="Bearer eyJhbGciOiJSUzI1Ni..."
-          className="w-full rounded-lg border border-border/60 bg-zinc-950 px-3 py-2 text-xs text-foreground placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-50 font-mono"
+          className="w-full border hairline-chalk bg-black px-3 py-2 text-xs text-[#F4F4F4] placeholder-[#808692] focus:border-[#43B89D] outline-none disabled:opacity-50 font-terminal"
         />
-        <p className="text-[10px] text-muted-foreground">
-          Optional custom RS256 Bearer JWT token header for multi-tenant gateway authorization.
+        <p className="text-[9px] text-[#808692]">
+          Asymmetric cryptographic key passed to `/api/v1/tasks/submit` edge proxy gateway.
         </p>
       </div>
     </div>
   );
 }
+

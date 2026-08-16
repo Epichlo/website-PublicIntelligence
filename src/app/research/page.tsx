@@ -3,131 +3,103 @@ import { PageHeader } from "@/components/page-header";
 
 const categories = [
   {
-    name: "Distributed Systems",
+    latin: "SYSTEMATA DISTRIBUTA",
+    name: "Distributed Systems & P2P Protocols",
     description:
-      "Research on coordination, reliability, scaling, and the behavior of systems made from independently operated machines.",
-    areas: ["Distributed scheduling", "Peer-to-peer networks", "Volunteer computing"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <circle cx="12" cy="12" r="3" fill="currentColor" />
-        <circle cx="6" cy="6" r="1.5" fill="currentColor" fillOpacity="0.4" />
-        <circle cx="18" cy="6" r="1.5" fill="currentColor" fillOpacity="0.4" />
-        <circle cx="6" cy="18" r="1.5" fill="currentColor" fillOpacity="0.4" />
-        <circle cx="18" cy="18" r="1.5" fill="currentColor" fillOpacity="0.4" />
-        <path d="M6 6L12 12M18 6L12 12M6 18L12 12M18 18L12 12" stroke="currentColor" strokeWidth="1" strokeOpacity="0.3" />
-      </svg>
-    ),
+      "Research on decentralized consensus, peer-to-peer transport over Zenoh, NAT traversal bounds, and Byzantine fault isolation across independently owned hardware.",
+    areas: ["Raft Consensus Quorum", "Zenoh WAN Transport", "Symmetric NAT Traversal"],
   },
   {
-    name: "AI Infrastructure",
+    latin: "INFRASTRUCTURA ARTIFICIALIS",
+    name: "Sovereign AI Infrastructure",
     description:
-      "Research on the systems required to host, serve, and operate frontier open-source AI models across shared infrastructure.",
-    areas: ["AI infrastructure fundamentals", "Distributed inference", "Resource utilization"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M12 4L4 8L12 12L20 8L12 4Z" stroke="currentColor" />
-        <path d="M4 16L12 20L20 16" stroke="currentColor" strokeOpacity="0.5" />
-        <path d="M4 8V16" stroke="currentColor" strokeOpacity="0.5" />
-        <path d="M20 8V16" stroke="currentColor" strokeOpacity="0.5" />
-      </svg>
-    ),
+      "Investigation into localized model weight quantization, vLLM / Ollama execution runtimes, memory bus saturation, and zero-egress prompt telemetry validation.",
+    areas: ["Isolated Sandbox Runtimes", "Radix Prefix Caching", "Local VRAM Optimization"],
   },
   {
-    name: "Scheduling",
+    latin: "COMPOSITIO ET ELECTIO",
+    name: "Capability Matchmaking & Scheduling",
     description:
-      "Research on assigning workloads to suitable nodes based on capability, health, latency, load, and network conditions.",
-    areas: ["Kubernetes Scheduler", "Ray", "Load balancing"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <rect x="4" y="6" width="16" height="4" rx="1" stroke="currentColor" />
-        <rect x="4" y="14" width="16" height="4" rx="1" stroke="currentColor" strokeOpacity="0.4" />
-        <circle cx="8" cy="8" r="1" fill="currentColor" />
-        <circle cx="16" cy="16" r="1" fill="currentColor" />
-      </svg>
-    ),
+      "Algorithms evaluating hardware capability, VRAM constraints, active pulse heartbeats, and dynamic herd dampening to route inference requests without centralized brokers.",
+    areas: ["Two-Stage Fitness Scoring", "Dynamic Herd Dampening", "Liveliness Token Detection"],
   },
   {
-    name: "Node Communication",
+    latin: "FISSIO PIPELINES",
+    name: "Asymmetric Split-Inference",
     description:
-      "Research on how nodes advertise resources, report health, send heartbeats, receive assignments, and return results.",
-    areas: ["Resource advertisement", "Heartbeat design", "Health checks"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M17 17L21 21M3 3L7 7" stroke="currentColor" />
-        <circle cx="12" cy="12" r="4" stroke="currentColor" />
-        <path d="M12 2v4" stroke="currentColor" strokeOpacity="0.4" />
-        <path d="M12 18v4" stroke="currentColor" strokeOpacity="0.4" />
-        <path d="M2 12h4" stroke="currentColor" strokeOpacity="0.4" />
-        <path d="M18 12h4" stroke="currentColor" strokeOpacity="0.4" />
-      </svg>
-    ),
+      "Techniques for sharding large-scale neural network layers across residential WAN boundaries with speculative streaming and FP8 activation compression.",
+    areas: ["Layer-Range Sharding", "Activation Compression", "Async KV Checkpointing"],
   },
   {
-    name: "Geographic Scheduling",
+    latin: "CRYPTOGRAPHIA ET WARD",
+    name: "AEAD Cryptography & Perimeter Defense",
     description:
-      "Research on location-aware scheduling decisions that account for latency, proximity, regional capacity, and reliability.",
-    areas: ["Latency", "Geographic proximity", "Regional availability"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" />
-        <circle cx="12" cy="12" r="5" stroke="currentColor" />
-        <circle cx="12" cy="12" r="1" fill="currentColor" />
-      </svg>
-    ),
+      "Mathematical models ensuring all inter-node gossip and telemetry payloads are signed, encrypted with AES-256-GCM, and protected against replay attacks.",
+    areas: ["Constant-Time Signature Guards", "AEAD Key Stretching", "Replay Window Filters"],
   },
   {
-    name: "System Inspirations",
+    latin: "INSPIRATIO HISTORICA",
+    name: "Historical Systems & Invariants",
     description:
-      "Research into existing projects and patterns that inform the architecture without defining it.",
-    areas: ["Petals", "Kubernetes", "Linux"],
-    icon: (
-      <svg className="w-5 h-5 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" strokeOpacity="0.4" />
-      </svg>
-    ),
+      "Foundational inspirations drawn from Petals, Unix pipeline philosophy, Raft consensus papers, and sovereign printing press history.",
+    areas: ["Petals Distributed Mesh", "Unix Piping Philosophy", "Sovereign Press Freedom"],
   },
 ];
 
 export default function ResearchPage() {
   return (
-    <PageShell>
-      <article className="max-w-4xl mx-auto space-y-24">
+    <PageShell watermark="Scientia">
+      <article className="max-w-5xl mx-auto space-y-16">
         <PageHeader
-          kicker="Research Hub"
-          title="Research"
-          description="Public Intelligence is extending its realized distributed infrastructure. Research focuses on the systems, operations, and interfaces needed for the next stage of the network."
+          kicker="SECTIO SCIENTIA // THE SOVEREIGN GRIMOIRE"
+          title="Distributed Research Tracks"
+          description="Theoretical foundations, mathematical constraints, and active research tracks mapping sovereign decentralized compute."
+          latinSeal="INVESTIGATIO VERA"
         />
 
         {/* RESEARCH CATEGORIES */}
-        <section aria-labelledby="categories-heading" className="space-y-8 pt-6 border-t border-border/40">
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#D9F99D]">01 // INVESTIGATIVE CATEGORIES</span>
-            <h2 id="categories-heading" className="text-2xl font-semibold tracking-tight text-foreground">
-              Research Domains
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Our active investigation tracks mapping the architectural problems of decentralized computing.
-            </p>
+        <section className="space-y-8">
+          <div className="flex items-center justify-between border-b hairline-chalk pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+            <span className="text-[#43B89D]">01 // ACTIVE INVESTIGATION DOMAINS</span>
+            <span className="text-[#8B2500]">THEORETICAL BOUNDS</span>
           </div>
 
-          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 pt-4">
-            {categories.map((category) => (
-              <div key={category.name} className="space-y-4">
-                <div className="flex items-center gap-3 text-foreground border-b border-border/20 pb-2">
-                  {category.icon}
-                  <h3 className="text-base font-semibold">{category.name}</h3>
+          <div className="grid gap-8 md:grid-cols-2">
+            {categories.map((cat, idx) => (
+              <div
+                key={cat.name}
+                className={`p-6 sm:p-8 border ${
+                  idx % 2 === 0
+                    ? "border-[#43B89D]/40 bg-[#07090C]"
+                    : "border-[#8B2500]/50 bg-[#090707]"
+                }`}
+              >
+                <div className="flex items-center justify-between border-b hairline-chalk pb-3 font-terminal text-[0.62rem] uppercase tracking-[0.25em] text-[#808692]">
+                  <span className={idx % 2 === 0 ? "text-[#43B89D]" : "text-[#8B2500]"}>
+                    {cat.latin}
+                  </span>
+                  <span>TRACTATUS {idx + 1}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {category.description}
+
+                <h3 className="mt-4 font-gothic text-2xl sm:text-3xl text-[#F4F4F4] font-normal">
+                  {cat.name}
+                </h3>
+
+                <p className="mt-3 font-terminal text-xs sm:text-[0.8rem] text-[#808692] leading-relaxed">
+                  {cat.description}
                 </p>
-                <div className="space-y-1.5 pt-1">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/50">Investigative Areas</p>
-                  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground/80 font-mono">
-                    {category.areas.map((area) => (
-                      <li key={area} className="flex items-center gap-1.5">
-                        <span className="h-1 w-1 rounded-full bg-[#D9F99D]" />
-                        {area}
+
+                <div className="mt-6 pt-4 border-t hairline-chalk">
+                  <p className="font-terminal text-[0.6rem] uppercase tracking-[0.2em] text-[#808692] mb-2">
+                    [ ACTIVE INVARIANTS ]
+                  </p>
+                  <ul className="flex flex-wrap gap-2 font-terminal text-xs text-[#F4F4F4]">
+                    {cat.areas.map((area) => (
+                      <li
+                        key={area}
+                        className="inline-block border hairline-chalk px-2.5 py-1 text-[0.65rem] uppercase tracking-wider bg-black"
+                      >
+                        &bull; {area}
                       </li>
                     ))}
                   </ul>
@@ -140,3 +112,4 @@ export default function ResearchPage() {
     </PageShell>
   );
 }
+

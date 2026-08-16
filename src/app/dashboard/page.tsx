@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PageShell } from "@/components/page-shell";
+import { PageHeader } from "@/components/page-header";
 import { NodeControlToggle } from "@/components/node-control-toggle";
 import { TelemetryGauges, TelemetryData } from "@/components/telemetry-gauge";
 import { SandboxLogViewer } from "@/components/sandbox-log-viewer";
@@ -73,43 +74,51 @@ export default function DashboardPage() {
   };
 
   return (
-    <PageShell>
-      <div className="py-8 space-y-8">
-        {/* Header Title */}
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Host Contributor Dashboard
-          </h1>
-          <p className="mt-2 text-base text-muted-foreground">
-            Monitor real-time host hardware telemetry, control background runtime execution, verify AEAD encryption status, and view Docker sandbox container logs.
-          </p>
-        </div>
-
-        {/* Host Control Toggle */}
-        <NodeControlToggle
-          status={nodeStatus}
-          nodeId={telemetry.node_id}
-          onStatusChange={handleStatusChange}
+    <PageShell watermark="Sanctum">
+      <div className="space-y-12 max-w-5xl mx-auto">
+        <PageHeader
+          kicker="SECTIO TELEMETRIA // LOCAL SILICON SANCTUM"
+          title="Host Contributor Sanctum"
+          description="Monitor real-time host hardware telemetry, control background runtime execution, verify AEAD encryption status, and view Docker sandbox container logs."
+          latinSeal="SANCTUM SILICII"
         />
 
+        {/* Host Control Toggle */}
+        <section className="border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-8">
+          <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692] mb-6">
+            <span className="text-[#43B89D]">01 // RUNTIME CONTROL RELAY</span>
+            <span>PROCESS HARNESS</span>
+          </div>
+          <NodeControlToggle
+            status={nodeStatus}
+            nodeId={telemetry.node_id}
+            onStatusChange={handleStatusChange}
+          />
+        </section>
+
         {/* Telemetry Gauges Section */}
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-foreground">Hardware & Network Telemetry</h2>
-            {loading && (
-              <span className="text-xs font-mono text-muted-foreground animate-pulse">
-                Fetching metrics...
-              </span>
+        <section className="border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+            <span className="text-[#8B2500]">02 // GALVANIC TELEMETRY COILS</span>
+            {loading ? (
+              <span className="text-[#8B2500] animate-pulse">POLLING SILICON...</span>
+            ) : (
+              <span className="text-[#43B89D]">STREAMING ACTIVE</span>
             )}
           </div>
           <TelemetryGauges telemetry={telemetry} />
-        </div>
+        </section>
 
         {/* Docker Sandbox Logs Section */}
-        <div className="pt-2">
+        <section className="border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+            <span className="text-[#43B89D]">03 // DOCKER SANDBOX CONTAINMENT LOGS</span>
+            <span>AIRGAPPED OUTPUT</span>
+          </div>
           <SandboxLogViewer />
-        </div>
+        </section>
       </div>
     </PageShell>
   );
 }
+

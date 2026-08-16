@@ -27,13 +27,13 @@ export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMes
   };
 
   return (
-    <div className="flex flex-col h-[520px] rounded-xl border border-border/40 bg-card shadow-sm">
+    <div className="flex flex-col h-[520px] border hairline-chalk bg-black font-terminal">
       {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-border/40 px-5 py-3">
+      <div className="flex items-center justify-between border-b hairline-chalk px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Conversation History
+          <span className="h-2 w-2 bg-[#43B89D] copper-glow" />
+          <h3 className="text-[10px] uppercase tracking-[0.2em] text-[#808692]">
+            Dialogue Ledger
           </h3>
         </div>
 
@@ -41,25 +41,22 @@ export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMes
           <button
             onClick={onClearMessages}
             disabled={isStreaming}
-            className="text-xs font-mono text-zinc-400 hover:text-foreground disabled:opacity-40 transition-colors"
+            className="text-[10px] uppercase tracking-wider text-[#8B2500] hover:text-[#F4F4F4] disabled:opacity-40 transition-none"
           >
-            Clear Chat
+            [PURGE THREAD]
           </button>
         )}
       </div>
 
       {/* Messages Thread Container */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-4 font-sans text-sm leading-relaxed">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed">
         {messages.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center text-center text-muted-foreground p-6">
-            <div className="rounded-full bg-zinc-900/80 p-3 mb-3 border border-border/40">
-              <svg className="w-6 h-6 text-[#D9F99D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
+          <div className="flex h-full flex-col items-center justify-center text-center text-[#808692] p-6 space-y-2">
+            <div className="font-gothic text-3xl text-[#43B89D] font-normal">
+              Silent Silicon
             </div>
-            <p className="font-medium text-foreground">Interactive Prompt Playground Ready</p>
-            <p className="text-xs mt-1 max-w-sm">
-              Type a prompt below to initiate real-time Server-Sent Events (SSE) token streaming via the OpenAI-compatible REST API Gateway.
+            <p className="text-xs max-w-sm">
+              The ward is receptive. Inscribe a prompt below to stream responses directly through physical hardware without cloud egress.
             </p>
           </div>
         ) : (
@@ -76,40 +73,37 @@ export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMes
                 }`}
               >
                 {/* Role Header */}
-                <div className="flex items-center gap-2 px-1 text-[11px] font-mono text-muted-foreground">
-                  <span>
-                    {isUser ? "User Prompt" : isSystem ? "System Instruction" : "Assistant (LLM)"}
+                <div className="flex items-center gap-2 px-1 text-[10px] text-[#808692] uppercase tracking-wider">
+                  <span className={isUser ? "text-[#43B89D]" : isSystem ? "text-[#8B2500]" : "text-[#F4F4F4]"}>
+                    {isUser ? "> INITIATOR" : isSystem ? "! WARD INSTRUCTION" : "< SOVEREIGN ORACLE"}
                   </span>
-                  {msg.timestamp && <span>• {msg.timestamp}</span>}
+                  {msg.timestamp && <span>&bull; {msg.timestamp}</span>}
                 </div>
 
                 {/* Message Content Bubble */}
                 <div
-                  className={`group relative max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`group relative max-w-[90%] p-3.5 text-xs leading-relaxed border ${
                     isUser
-                      ? "bg-[#D9F99D] text-zinc-950 rounded-br-none font-medium"
+                      ? "border-[#43B89D] bg-[#07090C] text-[#F4F4F4]"
                       : isSystem
-                      ? "bg-zinc-900 border border-zinc-800 text-zinc-400 italic rounded-md w-full"
-                      : "bg-zinc-900/90 border border-zinc-800 text-foreground rounded-bl-none font-sans"
+                      ? "border-[#8B2500]/60 bg-[#0A0505] text-[#8B2500] italic w-full"
+                      : "border-zinc-800 bg-black text-[#F4F4F4]"
                   }`}
                 >
                   <p className="whitespace-pre-wrap break-words">
                     {msg.content}
                     {isLastAssistant && isStreaming && (
-                      <span className="inline-block ml-1 w-2 h-4 bg-emerald-400 animate-pulse align-middle" />
+                      <span className="cursor-blink inline-block ml-1 w-2 h-3.5 bg-[#43B89D] align-middle" />
                     )}
                   </p>
 
                   {/* Copy Button */}
-                  {!isSystem && (
+                  {msg.content && !isStreaming && (
                     <button
                       onClick={() => copyToClipboard(msg.content)}
-                      className={`absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity rounded p-1 text-xs ${
-                        isUser ? "text-zinc-800 hover:bg-black/10" : "text-zinc-400 hover:bg-zinc-800"
-                      }`}
-                      title="Copy content"
+                      className="snap-invert absolute right-2 bottom-2 opacity-0 group-hover:opacity-100 border hairline-chalk bg-black px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-[#808692] hover:text-[#F4F4F4] transition-none"
                     >
-                      📋
+                      [COPY]
                     </button>
                   )}
                 </div>

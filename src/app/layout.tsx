@@ -32,10 +32,18 @@ const jetbrainsMono = localFont({
   ],
 });
 
+const gothic = localFont({
+  variable: "--font-gothic",
+  display: "swap",
+  src: [
+    { path: "./fonts/unifraktur.ttf", weight: "400", style: "normal" },
+  ],
+});
+
 export const metadata: Metadata = {
-  title: "Public Intelligence — The machine stays in the room",
+  title: "Public Intelligence — The Occult Faraday Cage",
   description:
-    "A self-hosted, OpenAI-compatible control plane for AI inference on hardware you own. Not a service. Not a network. Yours.",
+    "A sovereign AI node contained within physical silicon wards. Zero cloud egress. Bound to hardware you own.",
 };
 
 export default function RootLayout({
@@ -46,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${cormorant.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${geist.variable} ${cormorant.variable} ${jetbrainsMono.variable} ${gothic.variable} dark h-full antialiased selection:bg-[#8B2500] selection:text-[#F4F4F4]`}
     >
-      <body className="min-h-full">
+      <body className="min-h-full bg-black text-[#F4F4F4]">
         <SiteHeader />
         {children}
       </body>

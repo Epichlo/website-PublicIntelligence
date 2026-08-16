@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { PageShell } from "@/components/page-shell";
+import { PageHeader } from "@/components/page-header";
 import { ModelSelector } from "@/components/playground/model-selector";
 import { LatencyMetricsCard, LatencyMetrics } from "@/components/playground/latency-metrics-card";
 import { ErrorRateLimitBanner, PlaygroundError } from "@/components/playground/error-rate-limit-banner";
@@ -267,25 +268,28 @@ export default function PlaygroundPage() {
   };
 
   return (
-    <PageShell>
-      <div className="py-8 space-y-8">
+    <PageShell watermark="Oraculum">
+      <div className="space-y-10 max-w-6xl mx-auto">
         {/* Header Title */}
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Requester Chat Playground
-          </h1>
-          <p className="mt-2 text-base text-muted-foreground">
-            Test prompt execution with real-time Server-Sent Events (SSE) token streaming via the OpenAI-compatible REST API Gateway (<code className="font-mono text-xs text-foreground">POST /v1/chat/completions</code>).
-          </p>
-        </div>
+        <PageHeader
+          kicker="SECTIO INVOCATIO // ORACLE CHAMBER"
+          title="The Requester Oracle"
+          description="Test real-time token generation via the OpenAI-compatible REST API Gateway (POST /v1/chat/completions). Zero bytes leave your physical network."
+          latinSeal="RESPONSA ORACULI"
+        />
 
         {/* Error / Rate Limit Alert Banner */}
         <ErrorRateLimitBanner error={errorState} onDismiss={() => setErrorState(null)} />
 
         {/* Main Playground Split Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Left Column: Chat Area (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4 border border-[#43B89D]/40 bg-[#07090C] p-5 sm:p-6">
+            <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+              <span className="text-[#43B89D]">01 // ORACLE DIALOGUE STREAM</span>
+              <span>SSE STREAMING</span>
+            </div>
+
             <ChatMessages
               messages={messages}
               isStreaming={isGenerating}
@@ -300,9 +304,12 @@ export default function PlaygroundPage() {
           </div>
 
           {/* Right Column: Model Selector, Telemetry Metrics & Parameter Drawer (1 col) */}
-          <div className="space-y-5">
+          <div className="space-y-6">
             {/* Model Selector Card */}
-            <div className="rounded-xl border border-border/40 bg-card p-5 shadow-sm">
+            <div className="border border-[#8B2500]/50 bg-[#090707] p-5">
+              <div className="border-b hairline-rust pb-2 font-terminal text-[0.65rem] uppercase tracking-[0.2em] text-[#8B2500] mb-3">
+                [ WEIGHT MATRIX SELECTOR ]
+              </div>
               <ModelSelector
                 value={selectedModel}
                 onChange={setSelectedModel}
@@ -311,22 +318,26 @@ export default function PlaygroundPage() {
             </div>
 
             {/* Latency Metrics Card */}
-            <LatencyMetricsCard metrics={metrics} isStreaming={isGenerating} />
+            <div className="border border-[#43B89D]/40 bg-[#07090C] p-5">
+              <LatencyMetricsCard metrics={metrics} isStreaming={isGenerating} />
+            </div>
 
             {/* Inference Parameters Controls */}
-            <PlaygroundControls
-              temperature={temperature}
-              setTemperature={setTemperature}
-              topP={topP}
-              setTopP={setTopP}
-              maxTokens={maxTokens}
-              setMaxTokens={setMaxTokens}
-              systemPrompt={systemPrompt}
-              setSystemPrompt={setSystemPrompt}
-              jwtToken={jwtToken}
-              setJwtToken={setJwtToken}
-              disabled={isGenerating}
-            />
+            <div className="border hairline-chalk bg-black p-5">
+              <PlaygroundControls
+                temperature={temperature}
+                setTemperature={setTemperature}
+                topP={topP}
+                setTopP={setTopP}
+                maxTokens={maxTokens}
+                setMaxTokens={setMaxTokens}
+                systemPrompt={systemPrompt}
+                setSystemPrompt={setSystemPrompt}
+                jwtToken={jwtToken}
+                setJwtToken={setJwtToken}
+                disabled={isGenerating}
+              />
+            </div>
           </div>
         </div>
       </div>
