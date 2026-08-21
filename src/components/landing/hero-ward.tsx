@@ -12,7 +12,7 @@ export function HeroWard() {
       >
         <span
           className="font-gothic text-[18vw] leading-none whitespace-nowrap text-[#F4F4F4] select-none rotate-[-3deg] tracking-widest"
-          style={{ fontFamily: "var(--font-gothic), serif" }}
+          style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
         >
           Custodia Silicii
         </span>

@@ -89,8 +89,8 @@ export function HonestyLedger() {
         aria-hidden
       >
         <span
-          className="font-gothic text-[20vw] leading-none text-[#8B2500] select-none rotate-[-6deg]"
-          style={{ fontFamily: "var(--font-gothic), serif" }}
+          className="font-gothic text-[20vw] leading-none text-[#8B2500] select-none rotate-[-6deg] tracking-wider"
+          style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
         >
           Veritas
         </span>

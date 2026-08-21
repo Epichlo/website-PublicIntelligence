@@ -117,7 +117,7 @@
   --color-lead: #F4F4F4;
   --color-concrete: #808692;
 
-  --font-gothic: var(--font-gothic), "UnifrakturMaguntia", "Cloister Black", "Old English Text MT", cursive, serif;
+  --font-gothic: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-terminal: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }

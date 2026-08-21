@@ -19,8 +19,8 @@ export function PageShell({ children, watermark }: PageShellProps) {
           aria-hidden
         >
           <span
-            className="font-gothic text-[24vw] leading-none whitespace-nowrap text-[#F4F4F4] select-none rotate-[-4deg]"
-            style={{ fontFamily: "var(--font-gothic), serif" }}
+            className="font-gothic text-[24vw] leading-none whitespace-nowrap text-[#F4F4F4] select-none rotate-[-4deg] tracking-wider"
+            style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {watermark}
           </span>
