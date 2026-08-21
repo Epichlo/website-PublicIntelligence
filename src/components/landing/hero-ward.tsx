@@ -71,12 +71,12 @@ export function HeroWard() {
           >
             Unredacted Realities [Audit]
           </a>
-          <Link
-            href="/contribute"
+          <a
+            href="#hosting-guide"
             className="snap-invert inline-flex h-11 items-center gap-3 border hairline-copper bg-black px-6 uppercase tracking-[0.22em] text-[#43B89D] hover:bg-[#43B89D] hover:text-black transition-none"
           >
-            Deploy Local Node &rarr;
-          </Link>
+            Hosting Guide &darr;
+          </a>
         </div>
       </div>
 
