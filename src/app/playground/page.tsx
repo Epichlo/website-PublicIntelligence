@@ -340,6 +340,62 @@ export default function PlaygroundPage() {
             </div>
           </div>
         </div>
+
+        {/* Step-by-Step Local Inference Hosting Guide */}
+        <section className="border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+            <span className="text-[#43B89D]">02 // HOW TO HOST &amp; RUN LOCAL INFERENCE</span>
+            <span>END-TO-END REPRODUCTION</span>
+          </div>
+
+          <div className="space-y-4 font-terminal text-xs text-[#808692]">
+            <p className="text-[#F4F4F4]">
+              To run this interactive playground against your local GPU/Apple Silicon with zero cloud API keys:
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-3 pt-2">
+              <div className="border hairline-chalk bg-black p-4 space-y-2">
+                <div className="text-[#43B89D] text-[0.7rem] font-bold uppercase tracking-wider">
+                  STEP 1: INFERENCE ENGINE
+                </div>
+                <p className="text-[0.68rem] text-[#808692]">
+                  Pull and serve local model weights via Ollama:
+                </p>
+                <pre className="overflow-x-auto bg-[#07090C] p-2.5 text-[#F4F4F4] border hairline-chalk text-[0.65rem]">
+                  <code>{`# Pull & serve model
+ollama run llama3.2`}</code>
+                </pre>
+              </div>
+
+              <div className="border hairline-chalk bg-black p-4 space-y-2">
+                <div className="text-[#43B89D] text-[0.7rem] font-bold uppercase tracking-wider">
+                  STEP 2: LAUNCH NODE &amp; SCHEDULER
+                </div>
+                <p className="text-[0.68rem] text-[#808692]">
+                  Start the scheduler and host compute node:
+                </p>
+                <pre className="overflow-x-auto bg-[#07090C] p-2.5 text-[#F4F4F4] border hairline-chalk text-[0.65rem]">
+                  <code>{`# Launch node daemon
+./scripts/launch_host_node.sh start`}</code>
+                </pre>
+              </div>
+
+              <div className="border hairline-chalk bg-black p-4 space-y-2">
+                <div className="text-[#43B89D] text-[0.7rem] font-bold uppercase tracking-wider">
+                  STEP 3: OPENAI COMPATIBLE API
+                </div>
+                <p className="text-[0.68rem] text-[#808692]">
+                  Connect playground or query via terminal:
+                </p>
+                <pre className="overflow-x-auto bg-[#07090C] p-2.5 text-[#F4F4F4] border hairline-chalk text-[0.65rem]">
+                  <code>{`curl http://127.0.0.1:8000/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"llama3.2","messages":[{"role":"user","content":"Hello"}]}'`}</code>
+                </pre>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </PageShell>
   );

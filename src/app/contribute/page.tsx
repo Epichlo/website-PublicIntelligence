@@ -81,6 +81,93 @@ export default function ContributePage() {
           ))}
         </section>
 
+        {/* Full-Stack Sovereign Hosting Manual */}
+        <section className="space-y-8 border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-10 relative">
+          <div className="flex items-center justify-between border-b hairline-copper pb-4 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
+            <span className="text-[#43B89D]">02 // COMPLETE STACK HOSTING MANUAL</span>
+            <span className="text-[#8B2500]">INFRASTRUCTURE GUIDE</span>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
+              How to Host Public Intelligence Locally
+            </h2>
+            <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
+              You can run the entire sovereign pipeline—the compute node worker, the scheduler consensus coordinator,
+              and the interactive web dashboard &amp; playground—on your own workstation or home cluster.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3 pt-2">
+            {/* Component 1: Compute Node */}
+            <div className="border hairline-chalk bg-black p-5 space-y-3">
+              <div className="text-[#43B89D] font-terminal text-[0.7rem] font-bold uppercase tracking-wider">
+                1. HOST COMPUTE NODE
+              </div>
+              <p className="font-terminal text-xs text-[#808692]">
+                Executes model inference on local GPU/VRAM and advertises telemetry over Zenoh:
+              </p>
+              <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
+                <code>{`# Option A: Daemon Launcher
+./scripts/launch_host_node.sh start
+
+# Option B: Direct Python CLI
+cd packages/node
+public-intelligence-node --port 8080`}</code>
+              </pre>
+            </div>
+
+            {/* Component 2: Scheduler Core */}
+            <div className="border hairline-chalk bg-black p-5 space-y-3">
+              <div className="text-[#43B89D] font-terminal text-[0.7rem] font-bold uppercase tracking-wider">
+                2. HOST SCHEDULER CORE
+              </div>
+              <p className="font-terminal text-xs text-[#808692]">
+                Handles RS256 token validation, Raft consensus, and capability matchmaking:
+              </p>
+              <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
+                <code>{`cd packages/scheduler
+source .venv/bin/activate
+
+# Launch API Gateway (Port 8000)
+uvicorn scheduler.main:app \\
+  --host 0.0.0.0 --port 8000`}</code>
+              </pre>
+            </div>
+
+            {/* Component 3: Web Dashboard & Playground */}
+            <div className="border hairline-chalk bg-black p-5 space-y-3">
+              <div className="text-[#43B89D] font-terminal text-[0.7rem] font-bold uppercase tracking-wider">
+                3. HOST WEB DASHBOARD
+              </div>
+              <p className="font-terminal text-xs text-[#808692]">
+                Serves the visual control plane, live telemetry gauges, and interactive playground:
+              </p>
+              <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
+                <code>{`cd packages/website
+
+# Install & Run Next.js UI
+npm install
+npm run dev
+# Opens http://localhost:3000`}</code>
+              </pre>
+            </div>
+          </div>
+
+          {/* Port Map Invariant */}
+          <div className="border border-[#43B89D]/30 bg-[#0A0D12] p-4 font-terminal text-xs">
+            <div className="text-[#43B89D] font-bold uppercase tracking-wider mb-2 text-[0.68rem]">
+              [ NETWORK TOPOLOGY &amp; PORT ALLOCATION MATRIX ]
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[0.68rem] text-[#F4F4F4]">
+              <div><span className="text-[#808692]">NODE API:</span> localhost:8080</div>
+              <div><span className="text-[#808692]">SCHEDULER:</span> localhost:8000</div>
+              <div><span className="text-[#808692]">WEB UI:</span> localhost:3000</div>
+              <div><span className="text-[#808692]">OLLAMA:</span> localhost:11434</div>
+            </div>
+          </div>
+        </section>
+
         {/* Architectural Principles */}
         <section className="border-2 border-dashed border-[#8B2500]/70 bg-black p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="pointer-events-none absolute -right-6 -bottom-6 opacity-10 font-gothic text-9xl text-[#8B2500]">
