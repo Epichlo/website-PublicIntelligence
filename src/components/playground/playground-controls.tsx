@@ -46,7 +46,7 @@ export function PlaygroundControls({
           value={systemPrompt}
           onChange={(e) => setSystemPrompt(e.target.value)}
           disabled={disabled}
-          placeholder="You are an airgapped sovereign intelligence bound to local silicon..."
+          placeholder="You are a helpful assistant..."
           className="w-full border hairline-chalk bg-black px-3 py-2 text-xs text-[#F4F4F4] placeholder-[#808692] focus:border-[#43B89D] outline-none disabled:opacity-50 font-terminal resize-none"
         />
       </div>
@@ -124,7 +124,7 @@ export function PlaygroundControls({
           className="w-full border hairline-chalk bg-black px-3 py-2 text-xs text-[#F4F4F4] placeholder-[#808692] focus:border-[#43B89D] outline-none disabled:opacity-50 font-terminal"
         />
         <p className="text-[9px] text-[#808692]">
-          Asymmetric cryptographic key passed to `/api/v1/tasks/submit` edge proxy gateway.
+          Sent to this site&apos;s same-origin /api/chat/completions proxy, which forwards it to the Scheduler. Leave empty to use the server&apos;s SCHEDULER_PLAYGROUND_JWT.
         </p>
       </div>
     </div>

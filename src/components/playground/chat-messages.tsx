@@ -15,11 +15,22 @@ interface ChatMessagesProps {
   onClearMessages?: () => void;
 }
 
+/**
+ * Follow the newest message by scrolling the thread's own container.
+ *
+ * This used to call `scrollIntoView` on a sentinel at the end of the thread.
+ * That scrolls every scrollable ancestor, the window included, which dragged
+ * the page down on load and on every streamed token.
+ */
+export function scrollToLatest(thread: { scrollTop: number; scrollHeight: number } | null): void {
+  if (thread) thread.scrollTop = thread.scrollHeight;
+}
+
 export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMessagesProps) {
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    scrollToLatest(threadRef.current);
   }, [messages, isStreaming]);
 
   const copyToClipboard = (text: string) => {
@@ -49,14 +60,16 @@ export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMes
       </div>
 
       {/* Messages Thread Container */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed">
+      <div
+        ref={threadRef}
+        className="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-[#808692] p-6 space-y-2">
             <div className="font-gothic text-3xl text-[#43B89D] font-normal">
               Silent Silicon
             </div>
             <p className="text-xs max-w-sm">
-              The ward is receptive. Inscribe a prompt below to stream responses directly through physical hardware without cloud egress.
+              The ward is receptive. Inscribe a prompt below to stream a reply from a model running on hardware in your own fleet.
             </p>
           </div>
         ) : (
@@ -111,7 +124,6 @@ export function ChatMessages({ messages, isStreaming, onClearMessages }: ChatMes
             );
           })
         )}
-        <div ref={bottomRef} />
       </div>
     </div>
   );

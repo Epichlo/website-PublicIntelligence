@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { siteNavigation } from "@/components/site-navigation";
+import { SITE_VERSION } from "@/lib/version";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -17,7 +18,7 @@ export function SiteHeader() {
             Public Intelligence
           </span>
           <span className="hidden sm:inline-block border border-[#8B2500] px-1.5 py-0.2 text-[0.55rem] text-[#8B2500] tracking-[0.2em]">
-            WARD v1.0
+            v{SITE_VERSION}
           </span>
         </Link>
         <nav

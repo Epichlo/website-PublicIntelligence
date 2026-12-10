@@ -93,7 +93,7 @@ export function RequestFlowDiagram() {
       width={width}
       height={height}
       title="Request Flow"
-      description="Request lifecycle from client submission through scheduler routing to node execution. Active path highlighted showing successful routing to EU-West node with direct result return path."
+      description="Request lifecycle: the client calls the Scheduler, which routes the request down the session a home node opened; Ollama on that node generates the reply, which streams back through the Scheduler."
     >
       <DiagramGrid width={width} height={height} patternId={patternId} />
       <ArrowheadDef />
@@ -118,8 +118,8 @@ export function RequestFlowDiagram() {
       <DiagramNode
         x={startX + nodeSpacing * 2}
         y={nodeY}
-        label="[NODE_EU_WEST]"
-        detail="Status: EXECUTING"
+        label="[NODE_HOME]"
+        detail="Status: OLLAMA GENERATING"
         active
         detailActive
       />
@@ -156,7 +156,7 @@ export function RequestFlowDiagram() {
       <DiagramCaption
         x={width / 2}
         y={connectionY + 65}
-        text="DIRECT_RESULT_PAYLOAD (verification_loop)"
+        text="SSE TOKEN STREAM (back through the Scheduler)"
       />
     </DiagramCanvas>
   );
@@ -179,8 +179,8 @@ export function GeographicSchedulingDiagram() {
     <DiagramCanvas
       width={width}
       height={height}
-      title="Geographic Scheduling"
-      description="Scheduler routing decision showing three candidate nodes with latency measurements. EU-West selected as minimum latency (12ms) vs US-East (78ms) and AP-South (284ms)."
+      title="Two-Stage Matchmaking"
+      description="Scheduler routing decision: stage one filters out a node without the requested model, stage two picks the least-loaded of the rest from their telemetry."
     >
       <DiagramGrid width={width} height={height} patternId={patternId} />
       <ArrowheadDef />
@@ -190,7 +190,7 @@ export function GeographicSchedulingDiagram() {
         x={schedulerX}
         y={schedulerY}
         label="[SCHEDULER_CORE]"
-        detail="Latency Engine"
+        detail="Two-Stage Matchmaker"
       />
 
       {/* Nodes (Right Column Stacked) */}
@@ -200,8 +200,8 @@ export function GeographicSchedulingDiagram() {
         y={startY}
         width={nodeWidth}
         height={nodeHeight}
-        label="[NODE_US_EAST]"
-        detail="Latency: 78ms"
+        label="[NODE_WORKSTATION]"
+        detail="Load: 78%"
       />
 
       {/* Node 2: EU-West (Selected) */}
@@ -210,8 +210,8 @@ export function GeographicSchedulingDiagram() {
         y={startY + nodeSpacing}
         width={nodeWidth}
         height={nodeHeight}
-        label="[NODE_EU_WEST]"
-        detail="Latency: 12ms (MIN)"
+        label="[NODE_LAB_BOX]"
+        detail="Load: 12% (CHOSEN)"
         active
         detailActive
       />
@@ -222,8 +222,8 @@ export function GeographicSchedulingDiagram() {
         y={startY + nodeSpacing * 2}
         width={nodeWidth}
         height={nodeHeight}
-        label="[NODE_AP_SOUTH]"
-        detail="Latency: 284ms"
+        label="[NODE_LAPTOP]"
+        detail="No such model: filtered"
       />
 
       {/* Routing branches */}
@@ -270,8 +270,8 @@ export function DistributedInferenceDiagram() {
     <DiagramCanvas
       width={width}
       height={height}
-      title="Distributed Inference Pipeline"
-      description="Model layer partitioning across three compute shards. Scheduler partitions layers 1-12 to Shard A, 13-24 to Shard B, 25-36 to Shard C. Pipeline flow shown with active connections."
+      title="Split Inference (prototyped, cut)"
+      description="The split-inference design that was prototyped and cut: layers 1-12, 13-24 and 25-36 on three machines. Not in v1.1.0; the gateway answers 501 to such a request."
     >
       <DiagramGrid width={width} height={height} patternId={patternId} />
       <ArrowheadDef />
@@ -281,7 +281,7 @@ export function DistributedInferenceDiagram() {
         x={schedulerX}
         y={schedulerY}
         label="[SCHEDULER_CORE]"
-        detail="Layer Partitioner"
+        detail="Layer Partitioner (cut)"
       />
 
       {/* Pipeline Shards */}
@@ -370,26 +370,26 @@ export function PlatformStackDiagram() {
 
   const layers = [
     {
-      label: "APPLICATION / API LAYER",
-      detail: "Client SDKs, telemetry portals, developer API endpoints",
+      label: "OPENAI-COMPATIBLE GATEWAY",
+      detail: "/v1/chat/completions and /v1/models over SSE, RS256 JWTs per tenant",
       y: startY,
       active: false,
     },
     {
-      label: "ORCHESTRATION & COORDINATION LAYER",
-      detail: "Geographic scheduling engine, node registries, queue models",
+      label: "SCHEDULER",
+      detail: "Node registry, two-stage matchmaker, metering, SQLite credit ledger",
       y: startY + layerSpacing,
       active: true,
     },
     {
-      label: "DECENTRALIZED TRANSPORT LAYER",
-      detail: "P2P overlay routing, message heartbeats, secure gRPC tunnels",
+      label: "ZENOH TRANSPORT",
+      detail: "Node-opened sessions to the Scheduler's router, AES-256-GCM envelopes, heartbeats",
       y: startY + layerSpacing * 2,
       active: false,
     },
     {
-      label: "LOCAL HARDWARE EXECUTION RUNTIME",
-      detail: "CUDA/ROCm device engines, local resource benchmarks, sandboxes",
+      label: "NODE ON THE HOST",
+      detail: "Ollama for inference, measured hardware, Docker sandbox, local dashboard",
       y: startY + layerSpacing * 3,
       active: false,
     },
@@ -399,8 +399,8 @@ export function PlatformStackDiagram() {
     <DiagramCanvas
       width={width}
       height={height}
-      title="Future Platform Stack Architecture"
-      description="Four-layer platform stack: Application API layer, Orchestration & Coordination layer (active), Decentralized Transport layer, and Local Hardware Execution Runtime layer. Each layer spans full width with descriptive details."
+      title="Platform Stack"
+      description="Four-layer platform stack: the OpenAI-compatible gateway, the Scheduler, the Zenoh transport, and the node on the host machine."
     >
       <DiagramGrid width={width} height={height} patternId={patternId} />
       <ArrowheadDef />

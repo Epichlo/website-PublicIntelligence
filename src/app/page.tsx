@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { HeroWard } from "@/components/landing/hero-ward";
+import { DemoReel } from "@/components/landing/demo-reel";
+import { SITE_VERSION } from "@/lib/version";
 import { DoctrineManifesto } from "@/components/landing/doctrine-manifesto";
 import { HonestyLedger } from "@/components/landing/honesty-ledger";
 import { InvocationsConsole } from "@/components/landing/invocations-console";
@@ -19,13 +21,16 @@ export default function Home() {
       {/* 1. The Hero Section: The Ward & Summoning Circle */}
       <HeroWard />
 
+      {/* 1b. The demo video and the measured gateway overhead */}
+      <DemoReel />
+
       {/* 2. The Manifesto: The Doctrine of Sovereignty */}
       <DoctrineManifesto />
 
       {/* 3. The Honesty Ledger: What Is NOT True Yet */}
       <HonestyLedger />
 
-      {/* 4. The Invocation Terminal: Zero Egress Endpoint */}
+      {/* 4. The Invocation Terminal: the OpenAI-compatible endpoint */}
       <InvocationsConsole />
 
       {/* 5. The Binding: one command to summon a node onto your own hardware */}
@@ -45,7 +50,7 @@ export default function Home() {
             </p>
             <p className="mt-6 max-w-xl font-terminal text-xs sm:text-sm leading-relaxed text-[#808692]">
               Public Intelligence is an open-source, sovereign containment harness for local synthetic intelligence.
-              Released under Apache-2.0. If every server farm collapses tomorrow, your node keeps thinking in the room.
+              Released under Apache-2.0 and finished at v{SITE_VERSION}. If every server farm collapses tomorrow, your node keeps thinking in the room.
             </p>
           </div>
 
@@ -72,7 +77,7 @@ export default function Home() {
             </ul>
 
             <div className="font-terminal text-[0.62rem] uppercase tracking-[0.25em] text-[#808692]">
-              PUBLIC INTELLIGENCE &bull; v1.0.0 &bull; OCCULT FARADAY HARNESS &bull; APACHE-2.0
+              PUBLIC INTELLIGENCE &bull; v{SITE_VERSION}{" "}&bull; FINAL RELEASE &bull; APACHE-2.0
             </div>
           </div>
         </div>

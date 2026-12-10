@@ -27,8 +27,8 @@ export default function VisionPage() {
             <div className="md:col-span-2 space-y-4 font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed">
               <p>
                 Public Intelligence exists to restore physical custody of machine intelligence to the people who operate it.
-                We construct a decentralized, airgapped-capable control plane and compute runtime that turns consumer and workstation
-                hardware into sovereign inference nodes.
+                It is a self-hosted control plane and node agent that turns your workstations, lab boxes and home machines into
+                one OpenAI-compatible endpoint, served by Ollama on hardware you own.
               </p>
               <p className="text-[#F4F4F4]">
                 The software is open-source (Apache-2.0), modular, and operates without dependency on corporate cloud APIs or financialized crypto tokens.
@@ -55,7 +55,8 @@ export default function VisionPage() {
                 When your prompt crosses their fiber, they own the context, the weights, and the resulting thoughts.
               </p>
               <p className="text-[#F4F4F4]">
-                By routing compute through an authenticated Zenoh P2P mesh on hardware you physically touch, we eliminate the middleman completely.
+                Requests travel from your own Scheduler down an authenticated Zenoh session each machine opened itself, so no third party
+                sits between the developer and the hardware that answers.
               </p>
             </div>
           </div>
@@ -77,7 +78,7 @@ export default function VisionPage() {
                 Physical Custody Over APIs
               </h3>
               <p className="mt-2 font-terminal text-xs text-[#808692] leading-relaxed">
-                If the model does not run on copper within your room, you do not own the intelligence. We optimize for local NVMe and VRAM execution.
+                If the model does not run on copper within your room, you do not own the intelligence. Weights stay on the host&apos;s disk and run in its own Ollama.
               </p>
             </div>
 
@@ -89,7 +90,7 @@ export default function VisionPage() {
                 Honesty as a Compiler Gate
               </h3>
               <p className="mt-2 font-terminal text-xs text-[#808692] leading-relaxed">
-                We never fake speed, latency, or feature completion. Unimplemented paths return explicit HTTP 501/504 errors rather than synthetic fabrications.
+                We never fake speed, latency, or feature completion. An unimplemented path returns an explicit HTTP 501 rather than a synthetic fabrication, and the limits are listed openly.
               </p>
             </div>
 

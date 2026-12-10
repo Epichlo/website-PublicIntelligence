@@ -57,15 +57,18 @@ export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
 
   let heartbeatStatus = "GROUNDED (<5s)";
   let heartbeatColor = "text-[#43B89D] border-[#43B89D] bg-black";
-  if (deltaSec > 15) {
-    heartbeatStatus = "STALE EVICTED (>15s)";
+  if (!telemetry.last_updated) {
+    heartbeatStatus = "NO SAMPLE YET";
+    heartbeatColor = "text-[#808692] border-zinc-800 bg-black";
+  } else if (deltaSec > 15) {
+    heartbeatStatus = "STALE (>15s)";
     heartbeatColor = "text-[#8B2500] border-[#8B2500] bg-black";
   } else if (deltaSec > 5) {
     heartbeatStatus = "LAGGING (<15s)";
     heartbeatColor = "text-[#E87A2A] border-[#E87A2A] bg-black";
   }
 
-  const aeadVerified = deltaSec <= 30;
+  const aeadVerified = Boolean(telemetry.last_updated) && deltaSec <= 30;
 
   return (
     <div className="space-y-6 font-terminal">
@@ -155,18 +158,18 @@ export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
           </div>
           <div className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#808692]">HMAC Signature:</span>
-              <span className="text-[#43B89D] font-bold">SHA-256 VERIFIED</span>
+              <span className="text-[#808692]">Envelope Check:</span>
+              <span className="text-[#808692]">by the Scheduler, not shown here</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#808692]">Staleness Boundary:</span>
+              <span className="text-[#808692]">Last Sample:</span>
               <span className={aeadVerified ? "text-[#F4F4F4]" : "text-[#8B2500]"}>
-                {aeadVerified ? "Valid (<= 30.0s)" : "Stale Replay Drop"}
+                {!telemetry.last_updated ? "none yet" : aeadVerified ? "Fresh (<= 30.0s)" : "Stale (> 30.0s)"}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#808692]">Payload Frames:</span>
-              <span className="text-[#F4F4F4]">{telemetry.telemetry_count || 1} frames</span>
+              <span className="text-[#F4F4F4]">{telemetry.telemetry_count ?? 0} frames</span>
             </div>
           </div>
         </div>
@@ -184,24 +187,24 @@ export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
           <div className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-[#808692]">Pulse Delta &Delta;t:</span>
-              <span className="text-[#F4F4F4]">{deltaSec.toFixed(1)}s elapsed</span>
+              <span className="text-[#F4F4F4]">{telemetry.last_updated ? `${deltaSec.toFixed(1)}s elapsed` : "\u2014"}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#808692]">Eviction Threshold:</span>
-              <span className="text-[#808692]">15.0s Max Idle</span>
+              <span className="text-[#808692]">90s at the Scheduler (default)</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#808692]">Dynamic Herd:</span>
-              <span className="text-[#43B89D]">Dampener Active</span>
+              <span className="text-[#808692]">not reported here</span>
             </div>
           </div>
         </div>
 
-        {/* Global P2P WAN Connection State */}
+        {/* Mesh session to the Scheduler */}
         <div className="border hairline-chalk bg-black p-5">
           <div className="flex items-center justify-between border-b hairline-chalk pb-2">
             <span className="text-[10px] uppercase tracking-wider text-[#808692]">
-              Global P2P Mesh
+              Scheduler Mesh Session
             </span>
             <span
               className={`border px-2 py-0.5 text-[10px] uppercase tracking-wider ${
@@ -210,21 +213,21 @@ export function TelemetryGauges({ telemetry }: TelemetryGaugesProps) {
                   : "border-zinc-800 text-[#808692]"
               }`}
             >
-              {telemetry.wan_connected ? "CONNECTED" : "AIRGAPPED"}
+              {telemetry.wan_connected ? "CONNECTED" : "NOT CONNECTED"}
             </span>
           </div>
           <div className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-[#808692]">Transport:</span>
-              <span className="text-[#F4F4F4]">Zenoh / SharedMem</span>
+              <span className="text-[#F4F4F4]">Zenoh, outbound</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#808692]">Gossip Scouting:</span>
-              <span className="text-[#43B89D]">ENABLED</span>
+              <span className="text-[#808692]">not reported here</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#808692]">Flow Control:</span>
-              <span className="text-[#F4F4F4]">Sliding Window</span>
+              <span className="text-[#808692]">not reported here</span>
             </div>
           </div>
         </div>

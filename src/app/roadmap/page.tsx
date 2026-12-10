@@ -2,25 +2,29 @@ import { PageShell } from "@/components/page-shell";
 import { PageHeader } from "@/components/page-header";
 
 const completed = [
-  "Phase 0 — Sovereign System Invariants, Architecture Specs, and Mathematical Bounds",
-  "Phase 1 — Ingress Gateway (RS256 JWT) & Token-Bucket Rate Limiter",
-  "Phase 2 — Two-Stage Capability Matchmaker & Local Disk Artifact Persistence",
-  "Phase 3 — Raft Consensus Ledger Quorum & AEAD Telemetry Encryption",
-  "Phase 4 — Global P2P WAN Networking, NAT Traversal Fallbacks & Zenoh Peer Scouting",
-  "Phase 4.5 — Visual Control Plane, OpenAI Gateway & Host Node Installer Realization",
+  "Gateway \u2014 OpenAI-compatible /v1/chat/completions and /v1/models, streamed over SSE, behind RS256 JWTs scoped to a tenant",
+  "Nodes \u2014 report the hardware and models they really have, hold their own credential, open an outbound Zenoh session, serve through Ollama",
+  "Matchmaking & metering \u2014 a two-stage matchmaker, per-request metering that stores no prompt text, a credit ledger",
+  "Persistence \u2014 registry, credentials, ledger, meter and invites in SQLite; they survive a restart, observations deliberately do not",
+  "Hosting \u2014 install.sh and install.ps1 register the node and say why when they cannot; a host dashboard and a streaming playground",
+  "Verification \u2014 one gate, run by CI on Linux, macOS and Windows; a kernel-NAT harness and a real-browser walkthrough on every run",
+  "v1.1.0 \u2014 the demo video, a measured benchmark, a new README; the cut experimental code deleted",
 ];
 
-const inProgress = [
-  "Phase 4.6 — Asymmetric Split-Inference & Local Boundary Security (Next Priority)",
-  "Phase 4.7 — Speculative WAN Pipeline Engine & FP8 Activation Compression",
-  "Phase 4.8 — Async KV-Cache Checkpointing & Dynamic State Rerouting",
-  "Phase 4.9 — Workload-Aware Routing & Tokenless Fiat Credit Ledger",
+const finalRelease = [
+  "About 3,400 tests (2,900 Python, 530 web) behind one gate",
+  "The gateway adds about 15 ms to the first token and nothing measurable to decoding",
+  "A host behind a simulated NAT serves a real model, on every gate run",
+  "Why it stopped: serving from owned hardware costs about 15\u00d7 a commodity API, and nobody asked for pooling",
 ];
 
 const future = [
-  "Phase 5 — Public Alpha Network with Cryptographic Quorum",
-  "Phase 6 — Multi-Platform Desktop & Daemon Systemd Packages",
-  "Phase 7 — Independent External Cryptographic Audit Closure (D7)",
+  "Split inference across machines \u2014 prototyped and cut: pooling adds capacity, never speed",
+  "Raft consensus \u2014 prototyped and cut: one Scheduler with SQLite did not need it",
+  "A real home router or carrier-grade NAT \u2014 never tested; only a simulated NAT has been crossed",
+  "TLS in front of the Scheduler \u2014 never tested; put your own in front of it",
+  "Payouts \u2014 cut: credits are an accounting unit, not money",
+  "An external security audit \u2014 never done",
 ];
 
 export default function RoadmapPage() {
@@ -30,7 +34,7 @@ export default function RoadmapPage() {
         <PageHeader
           kicker="DEVELOPMENT TIMELINE // MILESTONES"
           title="Execution Roadmap & Chronology"
-          description="A strictly enforced historical and forward-looking ledger of realized infrastructure phases and containment horizons."
+          description="What was built, what was cut, and why the project stopped. Public Intelligence is finished at v1.1.0, the final release."
           badge="[ROADMAP.2026]"
         />
 
@@ -46,23 +50,23 @@ export default function RoadmapPage() {
 
             <div className="space-y-4 border border-[#43B89D] bg-[#07090C] p-6 sm:p-8">
               <div className="flex items-center justify-between border-b hairline-copper pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em]">
-                <span className="text-[#43B89D]">ACTIVE MILESTONE &bull; HORIZON 4.6+</span>
-                <span className="text-[#F4F4F4]">IN FLIGHT</span>
+                <span className="text-[#43B89D]">FINAL RELEASE &bull; V1.1.0</span>
+                <span className="text-[#F4F4F4]">FINISHED</span>
               </div>
               <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
-                Asymmetric Split-Inference & High-Latency Pipelines
+                Finished, Not Abandoned
               </h2>
               <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-                Realizing high-latency WAN pipeline stages, FP8 tensor compression, and async KV-cache state rerouting
-                to allow heterogeneous compute pooling without cloud leashes.
+                The software works within the limits listed on the home page, and it is not maintained further. It was built
+                as a learning project; the reasons it stopped are written up in the repository&apos;s docs/LESSONS.md.
               </p>
               
               <div className="pt-2 border-t hairline-copper">
                 <p className="font-terminal text-[0.62rem] uppercase tracking-[0.2em] text-[#43B89D] mb-3 font-bold">
-                  [ ACTIVE SPRINTS ]
+                  [ WHERE IT ENDED ]
                 </p>
                 <ul className="space-y-2.5 font-terminal text-xs text-[#F4F4F4]">
-                  {inProgress.map((item) => (
+                  {finalRelease.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span className="h-1.5 w-1.5 bg-[#43B89D] mt-1.5 shrink-0" />
                       <span>{item}</span>
@@ -82,20 +86,19 @@ export default function RoadmapPage() {
 
             <div className="space-y-4 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8">
               <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em]">
-                <span className="text-[#8B2500]">REALIZED FOUNDATIONS</span>
-                <span className="text-[#808692]">VERIFIED ON RECORD</span>
+                <span className="text-[#8B2500]">WHAT WAS BUILT</span>
+                <span className="text-[#808692]">IN THE CODE</span>
               </div>
               <h2 className="font-gothic text-2xl sm:text-3xl text-[#F4F4F4] font-normal">
-                Phases 0–4.5 — Core Daemon & Control Plane
+                The Gateway, the Nodes & the Control Plane
               </h2>
               <p className="font-terminal text-xs text-[#808692] leading-relaxed max-w-3xl">
-                Realized the Node runtime, Scheduler coordinator, Zenoh authenticated P2P mesh,
-                RS256 JWT ingress gateway, and Visual Control Plane with 240+ passing tests.
+                A Scheduler, a node agent and a dashboard, built and tested together in one repository.
               </p>
               
               <div className="pt-2 border-t hairline-rust">
                 <p className="font-terminal text-[0.62rem] uppercase tracking-[0.2em] text-[#8B2500] mb-3 font-bold">
-                  [ VERIFIED HARDWARE MILESTONES ]
+                  [ CAPABILITIES ]
                 </p>
                 <ul className="space-y-2 font-terminal text-xs text-[#808692]">
                   {completed.map((item) => (
@@ -116,11 +119,11 @@ export default function RoadmapPage() {
 
             <div className="space-y-4 border hairline-chalk bg-black p-6 sm:p-8">
               <div className="flex items-center justify-between border-b hairline-chalk pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-                <span>FUTURE CONFINEMENT HORIZONS</span>
-                <span>RESEARCH INVENTORY</span>
+                <span>NOT BUILT</span>
+                <span>AND WHY</span>
               </div>
               <h2 className="font-gothic text-2xl sm:text-3xl text-[#F4F4F4] font-normal">
-                Long-Term Platform Evolution
+                Cut, Untested or Never Started
               </h2>
               
               <div className="pt-2">

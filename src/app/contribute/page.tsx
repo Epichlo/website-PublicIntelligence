@@ -4,31 +4,31 @@ import { PageHeader } from "@/components/page-header";
 const INITIATION_TRACKS = [
   {
     roman: "I",
-    title: "PROVISION COMPUTE HARDWARE",
+    title: "HOST A NODE",
     latin: "DONUM SILICII",
-    desc: "Deploy a local compute node on your workstation, lab box, or server rig. Advertise real measured VRAM over the Zenoh P2P mesh.",
-    command: "curl -fsSL https://public-intelligence.net/install.sh | bash",
+    desc: "Run a node on your workstation, lab box or server. It measures the machine, reports the hardware and Ollama models it really has, and connects out to your Scheduler over Zenoh.",
+    command: "./install.sh --scheduler-url http://localhost:8000 --bootstrap-router tcp/127.0.0.1:7447 --start",
   },
   {
     roman: "II",
-    title: "DISTRIBUTED PROTOCOL AUDITING",
+    title: "AUDIT THE PROTOCOL",
     latin: "AUDITUS PROTOCOLLI",
-    desc: "Inspect the AEAD AES-256-GCM encryption wrappers, Raft consensus quorum engine, and slide-window backpressure router in the core repository.",
-    command: "git clone https://github.com/Epichlo/Public-Intelligence.git && cd Public-Intelligence && pytest",
+    desc: "Read the AES-256-GCM envelope code in packages/shared and the route inventory that fails when an unauthenticated route appears, then run the one gate CI runs.",
+    command: "git clone https://github.com/Epichlo/Public-Intelligence.git && cd Public-Intelligence && ./scripts/verify.sh --quick",
   },
   {
     roman: "III",
-    title: "PIPELINE PARALLELISM & SHARDING",
-    latin: "TENSOR PIPELINES",
-    desc: "Help optimize high-latency WAN pipeline stages, FP8 activation compression, and asynchronous KV-cache checkpointing across residential hops.",
-    command: "python -m pytest tests/test_tensor_pipeline.py",
+    title: "CROSS A REAL ROUTER",
+    latin: "EXPERIMENTUM",
+    desc: "The open experiment: the NAT harness crosses a NAT built from Linux network namespaces. Nobody has run a node behind a real home router or carrier-grade NAT yet. Needs Linux, root, ip and iptables.",
+    command: "sudo .venv/bin/python scripts/verify_nat.py",
   },
   {
     roman: "IV",
-    title: "FORENSIC WAN PEN-TESTING",
-    latin: "FORENSIC AUDIT",
-    desc: "Stress test residential symmetric NAT traversal in the wild. Report edge failure modes directly to the public honesty ledger.",
-    command: "python -m pytest tests/test_zenoh_integration.py",
+    title: "READ WHY IT STOPPED",
+    latin: "LECTIONES",
+    desc: "The project is finished at v1.1.0 and not maintained. docs/LESSONS.md covers the economics, the decisions and what failed; it is the most useful file in the repository.",
+    command: "less docs/LESSONS.md",
   },
 ];
 
@@ -39,8 +39,8 @@ export default function ContributePage() {
         <PageHeader
           kicker="COMMUNITY & ENGINEERING // GET INVOLVED"
           title="Contributing to Public Intelligence"
-          description="How to deploy local hardware nodes, audit cryptographic boundaries, and contribute to sovereign computing infrastructure."
-          badge="[CONTRIBUTE.v1]"
+          description="The project is finished at v1.1.0 and not maintained, so the way in is to run it, fork it, or audit it. Here is how."
+          badge="[V1.1.0]"
         />
 
         {/* Ways to Contribute Cards */}
@@ -93,8 +93,8 @@ export default function ContributePage() {
               How to Host Public Intelligence Locally
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              You can run the entire sovereign pipeline—the compute node worker, the scheduler consensus coordinator,
-              and the interactive web dashboard &amp; playground—on your own workstation or home cluster.
+              You can run the whole stack, the Scheduler, a node and the dashboard with its playground, on one workstation,
+              with Ollama running and a model pulled. The repository&apos;s docs/QUICKSTART.md walks through it step by step.
             </p>
           </div>
 
@@ -105,15 +105,17 @@ export default function ContributePage() {
                 1. HOST COMPUTE NODE
               </div>
               <p className="font-terminal text-xs text-[#808692]">
-                Executes model inference on local GPU/VRAM and advertises telemetry over Zenoh:
+                Serves the host&apos;s Ollama models and reports its hardware over Zenoh. Start the Scheduler first:
               </p>
               <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
-                <code>{`# Option A: Daemon Launcher
-./scripts/launch_host_node.sh start
+                <code>{`# Fleet token: SCHEDULER_NETWORK_AUTH_TOKEN
+# in packages/scheduler/.env
+export NETWORK_AUTH_TOKEN=...
+./install.sh --scheduler-url http://localhost:8000 \\
+  --bootstrap-router tcp/127.0.0.1:7447 --start
 
-# Option B: Direct Python CLI
-cd packages/node
-public-intelligence-node --port 8080`}</code>
+# Day to day
+./scripts/launch_host_node.sh status`}</code>
               </pre>
             </div>
 
@@ -123,15 +125,15 @@ public-intelligence-node --port 8080`}</code>
                 2. HOST SCHEDULER CORE
               </div>
               <p className="font-terminal text-xs text-[#808692]">
-                Handles RS256 token validation, Raft consensus, and capability matchmaking:
+                The gateway, RS256 token checks, matchmaking, metering and the SQLite ledger:
               </p>
               <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
-                <code>{`cd packages/scheduler
-source .venv/bin/activate
-
-# Launch API Gateway (Port 8000)
-uvicorn scheduler.main:app \\
-  --host 0.0.0.0 --port 8000`}</code>
+                <code>{`python3 -m venv .venv
+.venv/bin/python -m pip install \\
+  -e packages/shared -e packages/scheduler
+.venv/bin/python scripts/setup_coordinator.py
+cd packages/scheduler
+../../.venv/bin/python -m scheduler.main`}</code>
               </pre>
             </div>
 
@@ -145,11 +147,10 @@ uvicorn scheduler.main:app \\
               </p>
               <pre className="overflow-x-auto bg-[#07090C] p-3 text-[#F4F4F4] border hairline-chalk font-terminal text-[0.68rem]">
                 <code>{`cd packages/website
+npm ci && npm run build && npm start
 
-# Install & Run Next.js UI
-npm install
-npm run dev
-# Opens http://localhost:3000`}</code>
+# http://localhost:3000/dashboard
+# Binds 127.0.0.1 only`}</code>
               </pre>
             </div>
           </div>
@@ -177,10 +178,10 @@ npm run dev
             PRINCIPIA ARCHITECTURAE
           </div>
           <p className="mt-4 font-editorial text-2xl sm:text-3xl italic text-[#F4F4F4] leading-relaxed max-w-3xl mx-auto">
-            &ldquo;Every pull request must prove that zero unauthenticated bytes can escape the local trust perimeter. Honesty is a compiler gate.&rdquo;
+            &ldquo;No change is done until the gate that measured it says so. The agent that wrote the code does not get to decide it works. Honesty is a compiler gate.&rdquo;
           </p>
           <div className="mt-6 font-terminal text-xs text-[#43B89D]">
-            Apache-2.0 &bull; Verified via PyTest, Ruff, and Strict MyPy
+            Apache-2.0 &bull; One gate: pytest, vitest, ruff, strict mypy, bandit, on 3 OSes
           </div>
         </section>
       </article>

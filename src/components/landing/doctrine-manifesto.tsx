@@ -21,25 +21,25 @@ const DOCTRINES: DoctrineArticle[] = [
     latinSeal: "PHYSICA IN SILICIO",
     title: "PHYSICAL CUSTODY OF MODEL WEIGHTS",
     rotation: "rotate-[-1.5deg]",
-    coordinates: "LOCAL NVMe // ZERO CLOUD DEPENDENCY",
+    coordinates: "OLLAMA :11434 // HOST DISK",
     exegesis:
-      "Artificial intelligence should not be a corporate tenancy. Relying on centralized hyperscalers creates total operational dependency and privacy loss. If you cannot physically isolate the compute node during active generation, you do not own the runtime.",
+      "Artificial intelligence should not be a corporate tenancy. Model weights live on the host's own disk and are served by Ollama on that machine; the Scheduler never holds them. Nodes report the CPU, RAM, GPU and models they actually have, and a CPU-only node is a valid node.",
     redactedPhrase: "AI IS BEST OPERATED AS A MANAGED MULTI-TENANT CLOUD API",
     unredactedPhrase: "CENTRALIZED CLOUD INFERENCE LOGS AND INDEXES EVERY CONTEXT TOKEN",
-    stamps: ["LOCAL VRAM", "0% EGRESS"],
+    stamps: ["WEIGHTS STAY LOCAL", "MEASURED HARDWARE"],
     wireColor: "copper",
   },
   {
     number: "02",
     latinSeal: "NULLA EMISSIO",
-    title: "AIRGAPPED PERIMETER & VOLATILE CACHE",
+    title: "ONE HOP, AND NOTHING LOGGED",
     rotation: "rotate-[2.2deg]",
-    coordinates: "PORT 8000 // 127.0.0.1 // LOCAL BUS",
+    coordinates: "SCHEDULER -> NODE // AES-256-GCM",
     exegesis:
-      "Prompts contain sensitive intellectual context. In Public Intelligence, model weights reside on local NVMe storage. KV-caches are allocated in local VRAM and purged upon task completion, guaranteeing zero network telemetry leakage.",
-    redactedPhrase: "DATA IS ENCRYPTED AT REST IN MULTI-TENANT CLOUDS",
-    unredactedPhrase: "ENCRYPTION AT REST DOES NOT PROTECT ACTIVE MEMORY BUSSES",
-    stamps: ["NO CLOUD EGRESS", "EPHEMERAL KV-CACHE"],
+      "Prompts contain sensitive context. A prompt crosses one hop: from your own Scheduler down the session the node opened. The meter records tokens, latency and result for each request, never the prompt or completion text, and registry-changing mesh messages are AES-256-GCM envelopes keyed on each node's own credential.",
+    redactedPhrase: "YOUR PROMPTS ARE SAFE IN A MULTI-TENANT CLOUD",
+    unredactedPhrase: "A CLOUD API SEES EVERY PROMPT. HERE, ONLY YOUR OWN SCHEDULER DOES",
+    stamps: ["NO PROMPT LOGGING", "PER-NODE KEYS"],
     wireColor: "rust",
   },
   {
@@ -47,11 +47,11 @@ const DOCTRINES: DoctrineArticle[] = [
     latinSeal: "CIRCULUS FIDUCIAE",
     title: "AUTHENTICATED RINGS OF TRUST",
     rotation: "rotate-[-2deg]",
-    coordinates: "INVITE-ONLY P2P // SHA-256 GOSSIP",
+    coordinates: "INVITE CODES // PER-NODE CREDENTIALS",
     exegesis:
-      "We reject speculative anonymous token marketplaces. Compute federation is built for authenticated private meshes — workstations, home rigs, and verified research nodes joined via signed asymmetric credentials and Raft consensus.",
+      "We reject speculative anonymous token marketplaces. A Scheduler serves a private fleet: workstations, home rigs and lab boxes that join with the fleet token, an invite code if the operator requires one, and a credential of their own. Developers present RS256 JWTs scoped to a tenant, and an unauthenticated mesh signal may speed up a check but never writes.",
     redactedPhrase: "SPECULATIVE CRYPTO TOKENS FOR ANONYMOUS GPU COMPUTE",
-    unredactedPhrase: "WE USE ZERO-SPECULATION P2P PROTOCOLS WITH RS256 AUTH",
+    unredactedPhrase: "NO TOKEN, NO SPECULATION: RS256 KEYS AND INVITE CODES",
     stamps: ["AUTHENTICATED PEERS", "RS256 JWT GATE"],
     wireColor: "copper",
   },
@@ -60,12 +60,12 @@ const DOCTRINES: DoctrineArticle[] = [
     latinSeal: "VERITAS ET LIMITATIO",
     title: "UNCOMPROMISING ARCHITECTURAL HONESTY",
     rotation: "rotate-[1.8deg]",
-    coordinates: "GALVANIC SAMPLER // FAIL-EXPLICIT",
+    coordinates: "HTTP 501 // FAIL-EXPLICIT",
     exegesis:
-      "We reject fabricated marketing claims. When residential network latency limits distributed split-inference, the system enforces realistic boundaries rather than masking latency. Every architectural constraint is documented openly.",
+      "We reject fabricated marketing claims. Splitting one model across machines was prototyped and cut: each request runs whole on one node, and a split-inference request gets an explicit 501 rather than a fake answer. Every limit is listed in the ledger below.",
     redactedPhrase: "SEAMLESS ZERO-LATENCY RESIDENTIAL MODEL SHARDING",
-    unredactedPhrase: "PHYSICS IS UNAVOIDABLE: RESIDENTIAL WAN ADDS 50-150ms RTT",
-    stamps: ["STRICT VERIFICATION", "ZERO MARKETING FABRICATION"],
+    unredactedPhrase: "NOT BUILT. EACH REQUEST RUNS WHOLE ON ONE NODE",
+    stamps: ["ONE GATE, 3 OSES", "LIMITS LISTED"],
     wireColor: "rust",
   },
 ];
@@ -216,7 +216,7 @@ export function DoctrineManifesto() {
             and within it, the synthetic mind answers solely to its creator.&rdquo;
           </p>
           <div className="mt-6 font-terminal text-[0.68rem] tracking-[0.3em] uppercase text-[#43B89D]">
-            &mdash; EXCERPT FROM THE LOCAL NODE MANIFESTO &bull; REPO COMMIT C611E7C
+            &mdash; PUBLIC INTELLIGENCE
           </div>
         </div>
       </div>

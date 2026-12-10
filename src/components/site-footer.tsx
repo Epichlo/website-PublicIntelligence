@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { siteNavigation } from "@/components/site-navigation";
+import { SITE_VERSION } from "@/lib/version";
 
 export function SiteFooter() {
   return (
@@ -12,7 +13,7 @@ export function SiteFooter() {
             Public Intelligence
           </span>
           <span className="text-[#8B2500] text-[0.62rem] uppercase tracking-[0.2em]">
-            // Sovereign Silicon Invariant
+            {"// Sovereign Silicon Invariant"}
           </span>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 uppercase tracking-[0.18em]">
@@ -31,7 +32,7 @@ export function SiteFooter() {
       </div>
       <div className="flex flex-col sm:flex-row items-center justify-between text-[0.65rem] border-t hairline-chalk pt-6 uppercase tracking-[0.2em] opacity-80 gap-3">
         <p>&copy; {new Date().getFullYear()} Public Intelligence &bull; Apache-2.0 &bull; Bound to physical silicon</p>
-        <p className="text-[#43B89D]">ZERO CLOUD EGRESS &bull; PHYSICAL CUSTODY &bull; v1.0.0</p>
+        <p className="text-[#43B89D]">PHYSICAL CUSTODY &bull; FINAL RELEASE &bull; v{SITE_VERSION}</p>
       </div>
     </footer>
   );

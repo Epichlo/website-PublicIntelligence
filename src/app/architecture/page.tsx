@@ -16,8 +16,8 @@ export default function ArchitecturePage() {
         <PageHeader
           kicker="SYSTEM ARCHITECTURE // SPECIFICATIONS"
           title="System Architecture & Blueprints"
-          description="The complete technical schematics and physical containment boundaries of the Public Intelligence network."
-          badge="[SPEC.v1.0]"
+          description="How the Scheduler, the nodes and the dashboard fit together in v1.1.0, including the one design that was cut."
+          badge="[SPEC.V1.1.0]"
         />
 
         {/* 1. Overall System Topology */}
@@ -31,8 +31,8 @@ export default function ArchitecturePage() {
               Tri-Partite System Boundaries
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              High-level schematic of the three-plane architecture: the web control plane for node observation,
-              the Scheduler core orchestrating consensus via Zenoh channels, and local physical nodes executing inference.
+              Three parts: the web dashboard and playground, the Scheduler that admits nodes, routes requests and keeps the
+              ledger, and the nodes on hosts&apos; own machines that serve models through Ollama.
             </p>
           </div>
           <div className="border hairline-copper bg-black/80 p-4">
@@ -44,15 +44,16 @@ export default function ArchitecturePage() {
         <section className="space-y-8 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-10 relative">
           <div className="flex items-center justify-between border-b hairline-rust pb-4 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
             <span className="text-[#8B2500]">02 // REQUEST FLOW</span>
-            <span className="text-[#43B89D]">DIRECT RETURN PATH</span>
+            <span className="text-[#43B89D]">STREAMED OVER SSE</span>
           </div>
           <div className="space-y-3">
             <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
-              Zero-Egress Request Lifecycle
+              The Life of One Request
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              End-to-end prompt lifecycle from requester token validation through the Scheduler capability matchmaker
-              to node execution in an isolated Docker sandbox. The prompt context remains strictly within the local boundary.
+              The Scheduler checks the developer&apos;s RS256 key, the matchmaker picks a node, and the request goes down the
+              Zenoh session that node opened. Ollama on the node generates the reply, which streams back the same way. The
+              meter records tokens and latency, never the prompt or completion text.
             </p>
           </div>
           <div className="border hairline-rust bg-black/80 p-4">
@@ -63,16 +64,17 @@ export default function ArchitecturePage() {
         {/* 3. Geographic Scheduling */}
         <section className="space-y-8 border border-[#43B89D]/40 bg-[#07090C] p-6 sm:p-10 relative">
           <div className="flex items-center justify-between border-b hairline-copper pb-4 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#43B89D]">03 // GEOGRAPHIC SCHEDULING</span>
-            <span className="text-[#8B2500]">LATENCY EVALUATOR</span>
+            <span className="text-[#43B89D]">03 // MATCHMAKING</span>
+            <span className="text-[#8B2500]">FILTER, THEN SCORE</span>
           </div>
           <div className="space-y-3">
             <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
-              Latency-Aware Capability Matchmaking
+              Two-Stage Capability Matchmaking
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              Physical constraint evaluation: the scheduler measures network RTT, active pulse liveliness (&Delta;t &le; 15s),
-              and available VRAM, routing tasks to the lowest latency node within the trusted network pool.
+              Stage one keeps only live nodes that report the requested model and enough memory; stage two scores the rest by
+              their current load from telemetry. Heartbeats and Zenoh liveliness tokens decide who is live. A CPU-only node is
+              a valid node.
             </p>
           </div>
           <div className="border hairline-copper bg-black/80 p-4">
@@ -83,16 +85,17 @@ export default function ArchitecturePage() {
         {/* 4. Distributed Inference */}
         <section className="space-y-8 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-10 relative">
           <div className="flex items-center justify-between border-b hairline-rust pb-4 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
-            <span className="text-[#8B2500]">04 // TENSOR PIPELINES</span>
-            <span className="text-[#8B2500]">PIPELINE PARALLELISM</span>
+            <span className="text-[#8B2500]">04 // SPLIT INFERENCE</span>
+            <span className="text-[#8B2500]">PROTOTYPED, THEN CUT</span>
           </div>
           <div className="space-y-3">
             <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
-              Pipeline Layer Partitioning
+              Split Inference: Not Built
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              Model layer partitioning across multiple compute shards for massive parameter scales.
-              Each shard processes contiguous transformer layer ranges with pipelined activation tensor passing over Zenoh topics.
+              The design that was explored and cut: one model&apos;s layers spread across several machines. Over a home
+              connection every layer boundary costs a network round trip, so pooling adds capacity, never speed. Each request
+              in v1.1.0 runs whole on one node, and the gateway answers 501 to a split-inference request.
             </p>
           </div>
           <div className="border hairline-rust bg-black/80 p-4">
@@ -108,11 +111,11 @@ export default function ArchitecturePage() {
           </div>
           <div className="space-y-3">
             <h2 className="font-gothic text-3xl sm:text-4xl text-[#F4F4F4] font-normal">
-              Four-Tier Platform Architecture
+              Four Layers, Top to Bottom
             </h2>
             <p className="font-terminal text-xs sm:text-sm text-[#808692] leading-relaxed max-w-3xl">
-              The four foundational layers: OpenAI Application API, Decentralized Consensus Coordination,
-              Authenticated AEAD Zenoh Mesh Transport, and Local Isolated Docker/Ollama Runtime.
+              The OpenAI-compatible gateway, the Scheduler, the Zenoh transport with AES-256-GCM envelopes, and the node on
+              the host with Ollama behind it.
             </p>
           </div>
           <div className="border hairline-copper bg-black/80 p-4">
