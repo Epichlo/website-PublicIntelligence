@@ -77,7 +77,7 @@ export function NodeControlToggle({
                 ? "ACTIVE RUNTIME // BOUND"
                 : status === "unreachable"
                 ? "UNREACHABLE // SEVERED"
-                : "DORMANT // AIRGAPPED"}
+                : "DORMANT // STOPPED"}
             </span>
           </div>
           <p className="mt-2 text-xs text-[#808692] font-terminal tracking-wider">
@@ -98,9 +98,9 @@ export function NodeControlToggle({
             {loading ? (
               "PROCESSING RELAY..."
             ) : isRunning ? (
-              "&rarr; SEVER RUNTIME"
+              "\u2192 STOP NODE"
             ) : (
-              "&rarr; CONSECRATE NODE"
+              "\u2192 START NODE"
             )}
           </button>
         </div>

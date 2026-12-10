@@ -207,7 +207,7 @@ export function SandboxLogViewer() {
       {/* Footer Info */}
       <div className="flex items-center justify-between text-[10px] text-[#808692] pt-1">
         <span>LOG BUFFER: {logs.length} / 500 MAXIMUM</span>
-        <span>SANDBOX SECURITY: 512MB RAM &bull; 60s TIMEOUT &bull; NO NETWORK EGRESS</span>
+        <span>SANDBOX LIMITS: AS CONFIGURED ON THE NODE</span>
       </div>
     </div>
   );

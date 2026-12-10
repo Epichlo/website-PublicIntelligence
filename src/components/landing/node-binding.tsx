@@ -19,17 +19,20 @@ const TABS: TabConfig[] = [
   {
     id: "node",
     label: "01 // HOST COMPUTE NODE",
-    badge: "WORKER DAEMON",
-    title: "Deploy a Compute Node on Local Silicon",
+    badge: "NODE AGENT",
+    title: "Host a Node on Your Own Machine",
     description:
-      "Binds your physical GPU/VRAM to the network. Executes LLM inference tasks inside isolated Docker sandboxes and streams AEAD-encrypted telemetry over Zenoh.",
-    code: `# Method A: One-click remote installer
-curl -fsSL https://public-intelligence.net/install.sh | bash
+      "The node measures this machine, generates its own credential, registers with your Scheduler and opens an outbound Zenoh session to it. Requests come back down that session and are served by Ollama on this machine.",
+    code: `# Needs Ollama running with a model pulled: ollama pull llama3.2:1b
+git clone https://github.com/Epichlo/Public-Intelligence.git && cd Public-Intelligence
+read -rs -p 'Fleet token: ' NETWORK_AUTH_TOKEN; echo; export NETWORK_AUTH_TOKEN
+./install.sh --scheduler-url http://localhost:8000 \\
+  --bootstrap-router tcp/127.0.0.1:7447 --start
 
-# Method B: Daemon launcher script (from repository)
-./scripts/launch_host_node.sh start
+# Registered, not only running:
+curl -s http://localhost:8080/health/ready
 
-# Check status, logs, and stop daemon
+# Day to day
 ./scripts/launch_host_node.sh status
 ./scripts/launch_host_node.sh logs
 ./scripts/launch_host_node.sh stop`,
@@ -37,42 +40,36 @@ curl -fsSL https://public-intelligence.net/install.sh | bash
   },
   {
     id: "playground",
-    label: "02 // HOST INFERENCE PLAYGROUND",
-    badge: "LOCAL INFERENCE",
-    title: "Run Local Inference & OpenAI-Compatible API",
+    label: "02 // CALL THE API",
+    badge: "OPENAI-COMPATIBLE",
+    title: "Call It Like Any OpenAI Endpoint",
     description:
-      "Serve local model weights and send real-time streaming chat completions with zero API keys and zero cloud context leakage.",
-    code: `# 1. Pull and serve local model weights
-ollama run llama3.2
+      "The operator mints a key scoped to a tenant. The stock openai SDK works with one changed base URL; the request is routed to a node that has the model and streamed back over SSE.",
+    code: `# On the coordinator: mint a developer key
+.venv/bin/python scripts/mint_token.py --tenant alice --hours 24
 
-# 2. Launch the host node daemon
-./scripts/launch_host_node.sh start
-
-# 3. Send streaming completions (OpenAI format)
+# Anywhere that can reach the Scheduler
 curl http://127.0.0.1:8000/v1/chat/completions \\
+  -H "Authorization: Bearer $PI_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "llama3.2",
-    "messages": [{"role": "user", "content": "What is physical custody?"}]
+    "model": "llama3.2:1b",
+    "stream": true,
+    "messages": [{"role": "user", "content": "Hello"}]
   }'`,
-    port: "Port 8000 / 11434",
+    port: "Port 8000",
   },
   {
     id: "dashboard",
     label: "03 // HOST WEB DASHBOARD",
-    badge: "CONTROL PLANE UI",
-    title: "Run the Web Dashboard & Real-Time Gauges",
+    badge: "NEXT.JS",
+    title: "Run the Dashboard on the Host",
     description:
-      "Host the Next.js visual control plane to monitor local CPU/RAM/VRAM hardware gauges, toggle runtime execution, and inspect Docker sandbox logs.",
-    code: `# 1. Clone the website repository
-git clone https://github.com/Epichlo/website-PublicIntelligence.git
-cd website-PublicIntelligence
+      "Live CPU, RAM and GPU telemetry, start and stop, the credits and requests this machine served, and a streaming playground. It binds 127.0.0.1; the browser never holds a service credential.",
+    code: `# From the Public-Intelligence checkout on the host
+cd packages/website
+npm ci && npm run build && npm start
 
-# 2. Install dependencies & launch local dev server
-npm install
-npm run dev
-
-# 3. Open in your browser
 # Dashboard:  http://localhost:3000/dashboard
 # Playground: http://localhost:3000/playground`,
     port: "Port 3000",
@@ -80,19 +77,20 @@ npm run dev
   {
     id: "scheduler",
     label: "04 // HOST SCHEDULER CORE",
-    badge: "CONSENSUS GATEWAY",
-    title: "Deploy the Raft Scheduler & Ingress Matchmaker",
+    badge: "CONTROL PLANE",
+    title: "Run the Scheduler and Gateway",
     description:
-      "Orchestrates capability-based task allocation, RS256 token verification, rate limiting, and Raft consensus quorum across all participating nodes.",
-    code: `cd packages/scheduler
-source .venv/bin/activate
+      "Registry, matchmaking on measured hardware, the OpenAI-compatible gateway, RS256 JWT checks, metering and the credit ledger, with a Zenoh router for the nodes. State lives in SQLite and survives a restart.",
+    code: `git clone https://github.com/Epichlo/Public-Intelligence.git && cd Public-Intelligence
+python3 -m venv .venv
+.venv/bin/python -m pip install -e packages/shared -e packages/scheduler
 
-# Launch the Scheduler API Gateway on port 8000
-uvicorn scheduler.main:app \\
-  --host 0.0.0.0 \\
-  --port 8000 \\
-  --reload`,
-    port: "Port 8000",
+# Tokens, signing keys and database path (prints no secret)
+.venv/bin/python scripts/setup_coordinator.py
+
+cd packages/scheduler && ../../.venv/bin/python -m scheduler.main
+# API on :8000, Zenoh router on :7447`,
+    port: "Port 8000 / 7447",
   },
 ];
 
@@ -191,7 +189,7 @@ export function NodeBinding() {
           <div className="flex flex-wrap items-center justify-between border-t hairline-copper px-5 py-3 font-terminal text-[0.65rem] tracking-wider text-[#808692]">
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 bg-[#43B89D] inline-block" />
-              <span>ZERO PUBLIC EGRESS &bull; PHYSICAL SILICON CUSTODY</span>
+              <span>WEIGHTS STAY ON THE HOST &bull; NO TLS BY DEFAULT: ADD ONE OFF A LOCAL NETWORK</span>
             </div>
             <div className="flex items-center gap-4">
               <Link href="/dashboard" className="text-[#43B89D] hover:underline">
@@ -217,7 +215,7 @@ export function NodeBinding() {
           <div className="border hairline-chalk bg-[#07080A] p-4">
             <div className="text-[#808692] text-[0.65rem] uppercase tracking-wider">SCHEDULER API</div>
             <div className="text-[#F4F4F4] font-bold mt-1">127.0.0.1:8000</div>
-            <div className="text-[#43B89D] text-[0.62rem] mt-0.5">Consensus &amp; Ingress</div>
+            <div className="text-[#43B89D] text-[0.62rem] mt-0.5">Gateway &amp; Matchmaking</div>
           </div>
           <div className="border hairline-chalk bg-[#07080A] p-4">
             <div className="text-[#808692] text-[0.65rem] uppercase tracking-wider">WEB CONTROL PLANE</div>

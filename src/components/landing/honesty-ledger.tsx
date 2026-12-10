@@ -15,53 +15,53 @@ interface ConfessionItem {
 const CONFESSIONS: ConfessionItem[] = [
   {
     id: "CONF-001",
-    category: "P2P WAN PROTOCOL",
-    claim: "Zero-configuration NAT hole-punching works universally on all residential networks.",
+    category: "NAT TRAVERSAL",
+    claim: "A node behind any home router can join with zero configuration.",
     brutalTruth:
-      "FALSE. Symmetric carrier-grade NATs (CGNAT) drop unassisted UDP hole-punching packets in ~68% of residential setups. Without fallback bootstrap relay routers, remote nodes cannot establish direct streams. We provide relay fallback rather than claiming magic.",
+      "UNPROVEN ON A REAL ROUTER. There is no hole-punching: each node opens an outbound Zenoh session to the Scheduler's router, and requests come back down that session, so only the Scheduler needs a reachable address. That path is crossed on every gate run through a NAT built from Linux network namespaces. A consumer router, an ISP's NAT and carrier-grade NAT have not been tested, and neither has real latency or loss.",
     deflectionRating: 94.2,
     galvanicStatus: "BOUNDARY STATUS: SEVERE DEFLECTION",
-    penanceAnnotation: "[ REQUIRES RELAY ROUTER FALLBACK &bull; VERIFIED ON TEST ]",
+    penanceAnnotation: "[ SIMULATED NAT ONLY \u2022 CROSSED ON EVERY GATE RUN ]",
   },
   {
     id: "CONF-002",
     category: "COMPUTE TOPOLOGY",
-    claim: "Distributed model sharding across home internet is faster than a local datacenter GPU.",
+    claim: "One model is split across several home machines to run faster.",
     brutalTruth:
-      "PHYSICALLY IMPOSSIBLE. Sharding a 70B parameter LLM across residential connections incurs 50ms–150ms RTT per layer boundary. Residential pooling provides VRAM capacity, NOT lower latency. The daemon enforces strict timeout boundaries rather than fabricating speed.",
+      "NOT BUILT. Split inference was prototyped and cut before v1.1.0. Each request runs whole on one node, and the gateway answers 501 to a split-inference request rather than fake one. Pooling machines adds capacity; it never makes a single request faster.",
     deflectionRating: 99.4,
     galvanicStatus: "BOUNDARY STATUS: CRITICAL DEFLECTION",
-    penanceAnnotation: "[ WAN LATENCY BOUND BY FIBER RTT &bull; HTTP 504 ON BOTTLENECK ]",
+    penanceAnnotation: "[ CUT FROM V1 \u2022 HTTP 501, NOT A FAKE ]",
   },
   {
     id: "CONF-003",
-    category: "LEDGER & SETTLEMENT",
-    claim: "You can trade Public Intelligence compute credits for cryptocurrency or cash payouts.",
+    category: "LEDGER & ECONOMICS",
+    claim: "Hosting earns money, and pooling owned hardware beats a cloud API on cost.",
     brutalTruth:
-      "REJECTED BY DESIGN. There is no cryptocurrency token, no ICO, no staking pool, and no fiat off-ramp. Credits are a pure SQLite counter used to balance compute exchange and prevent freeloading among trusted peers.",
+      "FALSE ON BOTH COUNTS. Credits are an accounting unit in SQLite: no token, no payout, not redeemable. Serving from owned hardware costs roughly 15\u00d7 a commodity API per token, and nobody asked for cross-party pooling. That is why the project stopped at v1.1.0.",
     deflectionRating: 100.0,
     galvanicStatus: "BOUNDARY STATUS: MAXIMUM DEFLECTION",
-    penanceAnnotation: "[ ZERO CRYPTO FINANCIALIZATION BY ARCHITECTURAL DECREE ]",
+    penanceAnnotation: "[ CREDITS ARE NOT MONEY \u2022 ~15\u00d7 API COST ]",
   },
   {
     id: "CONF-004",
-    category: "CRYPTOGRAPHIC AUDIT",
-    claim: "The AEAD AES-256-GCM Zenoh telemetry tunnel has certified government clearance.",
+    category: "SECURITY",
+    claim: "The transport and gateway have been independently audited and are internet-ready.",
     brutalTruth:
-      "UNVERIFIED BY 3RD PARTY. No external red-team security firm has audited the Zenoh transport wrapper. We have verified zero type leaks and 100% test coverage internally, but you must audit the repository yourself before running sensitive weights.",
+      "NOT AUDITED, AND NO TLS BY DEFAULT. Strict mypy, bandit and about 2,900 Python tests run on every change on Linux, macOS and Windows, but no outside party has reviewed the envelope code. No tested setup puts TLS in front of the Scheduler: add one before leaving a local network. There is no JWT revocation and no backup.",
     deflectionRating: 88.7,
     galvanicStatus: "BOUNDARY STATUS: ELEVATED DEFLECTION",
-    penanceAnnotation: "[ EXTERNAL AUDIT D7 OPEN &bull; INSPECT PUBLIC SOURCE ]",
+    penanceAnnotation: "[ NO EXTERNAL AUDIT \u2022 ADD TLS YOURSELF ]",
   },
   {
     id: "CONF-005",
-    category: "SAFETY & MODERATION",
-    claim: "The node includes automated corporate safety filters and content moderation guardrails.",
+    category: "SAFETY & TRUST",
+    claim: "The network filters content and verifies every node's output.",
     brutalTruth:
-      "NO CENTRAL GUARDRAILS. The software executes whatever backend weights (Ollama, llama.cpp, vLLM) you load. The host machine operator assumes 100% sovereign responsibility for inference outputs and operational security.",
+      "NEITHER. There is no content filtering and no quota-grade rate limiting. Nothing verifies that a node ran the model it claims; the fleet is meant to be machines you or people you trust operate. The host runs whatever model its Ollama serves and answers for its output.",
     deflectionRating: 96.5,
     galvanicStatus: "BOUNDARY STATUS: ABSOLUTE DEFLECTION",
-    penanceAnnotation: "[ ZERO CENTRAL CENSORSHIP &bull; 100% OPERATOR CUSTODY ]",
+    penanceAnnotation: "[ NO FILTERS \u2022 TRUSTED FLEETS ONLY ]",
   },
 ];
 
@@ -110,7 +110,7 @@ export function HonestyLedger() {
               </h2>
             </div>
             <div className="max-w-xs font-terminal text-xs text-[#808692] leading-relaxed">
-              [ We refuse to mask engineering constraints behind marketing euphemisms. Here is an unredacted audit of current technical limits. ]
+              [ We refuse to mask engineering constraints behind marketing euphemisms. These are the limits as of v1.1.0, the final release. ]
             </div>
           </div>
         </div>

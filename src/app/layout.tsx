@@ -33,9 +33,9 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Public Intelligence — Sovereign Local AI Infrastructure",
+  title: "Public Intelligence — One OpenAI-Compatible Endpoint Over the Machines You Own",
   description:
-    "A sovereign AI network bound strictly to physical silicon you own. Zero cloud telemetry egress. Drop-in OpenAI API compatible.",
+    "One OpenAI-compatible endpoint over the machines you own. Each host connects out to your Scheduler and serves models from its own disk. Open source, finished at v1.1.0.",
 };
 
 export default function RootLayout({

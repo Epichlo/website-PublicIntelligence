@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const INVOCATION_CODE = `curl http://127.0.0.1:8000/v1/chat/completions \\
-  -H "Authorization: Bearer $PI_SOVEREIGN_TOKEN" \\
+  -H "Authorization: Bearer $PI_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "llama3.2:3b-instruct-q4_K_M",
+    "model": "llama3.2:1b",
+    "stream": true,
     "messages": [
       {
         "role": "user",
@@ -16,8 +17,10 @@ const INVOCATION_CODE = `curl http://127.0.0.1:8000/v1/chat/completions \\
     "temperature": 0.2
   }'`;
 
+// A scripted preview, labelled as one on screen. A real reply streams the same
+// way, token by token over SSE; the demo video shows one.
 const ORACLE_RESPONSE =
-  "This prompt was processed directly on physical silicon in your local hardware pool. KV-caches remained in local VRAM with zero unauthenticated egress across the public internet. No third party captured or stored context.";
+  "Your Scheduler checked the key, picked a node that has llama3.2:1b, and sent the prompt down the session that node opened. Ollama on that machine generated this reply, which streamed back the same way. The meter recorded tokens and latency, not this text.";
 
 export function InvocationsConsole() {
   const [output, setOutput] = useState("");
@@ -64,33 +67,33 @@ export function InvocationsConsole() {
           <div>
             <div className="flex items-center gap-3 font-terminal text-[0.7rem] uppercase tracking-[0.35em] text-[#43B89D]">
               <span className="inline-block h-2 w-2 bg-[#43B89D] copper-glow" />
-              <span>SECTION 04 // LOCAL INFERENCE GATEWAY</span>
+              <span>SECTION 04 // OPENAI-COMPATIBLE GATEWAY</span>
             </div>
 
             <h2 className="mt-4 font-gothic text-4xl sm:text-6xl text-[#F4F4F4] font-normal leading-[1.05]">
               Standard OpenAI API.
               <br />
-              <span className="text-[#43B89D]">Zero Public Egress.</span>
+              <span className="text-[#43B89D]">One Changed URL.</span>
             </h2>
 
             <p className="mt-6 font-terminal text-sm leading-relaxed text-[#808692]">
               Any agent, CLI, or IDE that speaks the OpenAI protocol connects immediately.
-              Simply point the base URL to your local daemon (`127.0.0.1:8000`).
-              No proprietary SDK. No cloud proxy.
+              Point the base URL at your Scheduler (<code>127.0.0.1:8000/v1</code>) and use a key it
+              issued. The stock <code>openai</code> SDK works unchanged. No proprietary SDK, no cloud proxy.
             </p>
 
             <div className="mt-8 border border-[#43B89D]/40 bg-[#07090C] p-4 font-terminal text-xs text-[#43B89D] space-y-2">
               <div className="flex items-center justify-between">
-                <span>EGRESS COUNTER:</span>
-                <span className="text-[#F4F4F4] font-bold">0.000000 MB [LOCKED]</span>
+                <span>GATEWAY OVERHEAD:</span>
+                <span className="text-[#F4F4F4] font-bold">~15 MS TO FIRST TOKEN</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>TRANSPORT ENCRYPTION:</span>
-                <span className="text-[#F4F4F4]">AEAD AES-256-GCM (ZENOH)</span>
+                <span className="text-[#F4F4F4]">ZENOH, AES-256-GCM ENVELOPES</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>AUTHENTICATION:</span>
-                <span className="text-[#F4F4F4]">RS256 JWT ASYMMETRIC KEY</span>
+                <span className="text-[#F4F4F4]">RS256 JWT, PER TENANT</span>
               </div>
             </div>
           </div>
@@ -127,13 +130,13 @@ export function InvocationsConsole() {
                   className="snap-invert inline-flex h-11 items-center gap-3 border-2 border-[#43B89D] bg-black px-6 font-terminal text-xs uppercase tracking-[0.22em] text-[#43B89D] font-bold"
                 >
                   {status === "idle"
-                    ? "&rarr; TRANSMIT INVOCATION"
+                    ? "\u2192 PLAY SCRIPTED PREVIEW"
                     : status === "invoking"
-                    ? "STREAMING OVER COPPER..."
-                    : "&rarr; RE-TRANSMIT"}
+                    ? "STREAMING..."
+                    : "\u2192 REPLAY"}
                 </button>
                 <div className="font-terminal text-[0.65rem] text-[#808692] uppercase tracking-[0.15em]">
-                  [ AIRGAPPED DAEMON SIMULATION ]
+                  [ SCRIPTED, NOT A LIVE CALL ]
                 </div>
               </div>
 
@@ -141,7 +144,7 @@ export function InvocationsConsole() {
               <div className="border-t hairline-copper pt-4 min-h-[100px]">
                 <div className="flex items-center justify-between font-terminal text-[0.65rem] uppercase tracking-[0.2em] text-[#808692]">
                   <span>RESPONSE STREAM:</span>
-                  <span className="text-[#43B89D]">STATUS 200 OK</span>
+                  <span className="text-[#43B89D]">PREVIEW</span>
                 </div>
                 <p className="mt-3 font-terminal text-xs sm:text-sm leading-relaxed text-[#F4F4F4]">
                   {output}

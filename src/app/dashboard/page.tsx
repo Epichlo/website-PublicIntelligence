@@ -8,16 +8,15 @@ import { TelemetryGauges, TelemetryData } from "@/components/telemetry-gauge";
 import { SandboxLogViewer } from "@/components/sandbox-log-viewer";
 
 const defaultTelemetry: TelemetryData = {
-  node_id: "local-host-node",
+  node_id: "not connected",
   cpu_utilization: 0,
   ram_used_bytes: 0,
-  ram_total_bytes: 16 * 1024 * 1024 * 1024,
+  ram_total_bytes: 0,
   gpu_utilization: 0,
   vram_used_bytes: 0,
-  vram_total_bytes: 8 * 1024 * 1024 * 1024,
+  vram_total_bytes: 0,
   wan_connected: false,
   status: "stopped",
-  last_updated: new Date().toISOString(),
   telemetry_count: 0,
 };
 

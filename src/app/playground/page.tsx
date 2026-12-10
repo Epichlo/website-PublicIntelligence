@@ -22,7 +22,7 @@ export default function PlaygroundPage() {
   const [topP, setTopP] = useState(0.9);
   const [maxTokens, setMaxTokens] = useState(1024);
   const [systemPrompt, setSystemPrompt] = useState(
-    "You are a helpful, respectful, and honest assistant participating in the Public Intelligence decentralized AI network."
+    "You are a helpful, respectful, and honest assistant serving requests on a self-hosted Public Intelligence network."
   );
   const [jwtToken, setJwtToken] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -274,7 +274,7 @@ export default function PlaygroundPage() {
         <PageHeader
           kicker="API TESTING // INTERACTIVE PLAYGROUND"
           title="Interactive Requester Playground"
-          description="Test real-time token generation via the OpenAI-compatible REST API Gateway (POST /v1/chat/completions). Zero context leaves your physical hardware perimeter."
+          description="Test real-time token generation via the OpenAI-compatible REST API Gateway (POST /v1/chat/completions). Prompts go to your own Scheduler and the node it picks; no third-party API sees them."
           badge="[PLAYGROUND.v1]"
         />
 

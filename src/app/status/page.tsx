@@ -51,7 +51,7 @@ export default function StatusPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [model, setModel] = useState("llama3.2");
-  const [prompt, setPrompt] = useState("Return a one-sentence sovereign acknowledgement.");
+  const [prompt, setPrompt] = useState("Reply with one short sentence.");
   const [probe, setProbe] = useState<ProbeResult | null>(null);
   const [probeError, setProbeError] = useState<string | null>(null);
 
@@ -100,7 +100,7 @@ export default function StatusPage() {
         <PageHeader
           kicker="TELEMETRY & HEALTH // NETWORK STATUS"
           title="System Telemetry & Health"
-          description="Live diagnostic verification of Scheduler heartbeat, Zenoh P2P mesh connectivity, and end-to-end local inference."
+          description="Live checks of the Scheduler, the Zenoh mesh session, and a test prompt through the gateway."
           badge="[TELEMETRY.LIVE]"
         />
 
@@ -110,7 +110,7 @@ export default function StatusPage() {
             onClick={() => void refresh()}
             className="snap-invert border-2 border-[#43B89D] bg-black px-4 py-2 font-terminal text-xs uppercase tracking-[0.2em] text-[#43B89D] font-bold transition-none hover:bg-[#43B89D] hover:text-black"
           >
-            {loading ? "PROBING HARDWARE..." : "&rarr; RE-POLL TELEMETRY"}
+            {loading ? "PROBING HARDWARE..." : "\u2192 RE-POLL TELEMETRY"}
           </button>
           <span className="font-terminal text-xs text-[#808692]">
             {status?.checked_at ? `LAST PULSE: ${status.checked_at}` : "STANDBY"}
@@ -140,8 +140,8 @@ export default function StatusPage() {
             </div>
             <div className="flex flex-wrap items-center justify-between py-3">
               <dt className="text-[#F4F4F4]">
-                ZENOH P2P TRANSPORT
-                <span className="ml-3 text-[#808692]">({status?.scheduler.network?.mode ?? "ROUTER / P2P"})</span>
+                ZENOH TRANSPORT
+                <span className="ml-3 text-[#808692]">({status?.scheduler.network?.mode ?? "ROUTER"})</span>
               </dt>
               <dd><State value={status?.scheduler.network?.connected} /></dd>
             </div>
@@ -159,7 +159,7 @@ export default function StatusPage() {
         <section className="space-y-6 border border-[#8B2500]/50 bg-[#090707] p-6 sm:p-8">
           <div className="flex items-center justify-between border-b hairline-rust pb-3 font-terminal text-[0.68rem] uppercase tracking-[0.25em] text-[#808692]">
             <span className="text-[#8B2500]">02 // REGISTERED COMPUTE NODES</span>
-            <span>CONSENSUS QUORUM</span>
+            <span>NODE REGISTRY</span>
           </div>
 
           {nodes.length === 0 ? (
